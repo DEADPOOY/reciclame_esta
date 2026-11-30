@@ -225,7 +225,16 @@ const servicio = {
 };
 
 async function iniciarServidorGrpc(opciones = {}) {
-    await db.inicializar();
+    // La base de datos se prepara al arrancar, pero un fallo temporal (red,
+    // Supabase dormido, etc.) no debe impedir que el servicio gRPC escuche.
+    // Si la base falla, el método Salud lo reporta con ok=false y los demás
+    // métodos devuelven un error claro en lugar de dejar el puerto cerrado.
+    try {
+        await db.inicializar();
+    } catch (error) {
+        console.warn('[gRPC] No se pudo preparar la base de datos: ' + error.message);
+        console.warn('[gRPC] El servidor arrancará igualmente; Salud reportará el problema.');
+    }
 
     const servidor = new grpc.Server();
     servidor.addService(paquete.ReciclaTech.service, servicio);
@@ -244,7 +253,18 @@ async function iniciarServidorGrpc(opciones = {}) {
 
 async function detenerServidorGrpc(servidor) {
     if (!servidor) return;
-    await new Promise((resolve) => servidor.tryShutdown(() => resolve()));
+    // tryShutdown espera a que terminen las llamadas en curso. Si alguna se
+    // queda atorada, forzamos el cierre para no dejar el proceso colgado.
+    await new Promise((resolve) => {
+        const limite = setTimeout(() => {
+            servidor.forceShutdown();
+            resolve();
+        }, 5000);
+        servidor.tryShutdown(() => {
+            clearTimeout(limite);
+            resolve();
+        });
+    });
     if (typeof db.cerrar === 'function') await db.cerrar();
 }
 
@@ -254,7 +274,9 @@ if (require.main === module) {
         .then((resultado) => { activo = resultado.servidor; })
         .catch((error) => {
             console.error('No se pudo iniciar el servidor gRPC:', error.message);
-            process.exitCode = 1;
+            // Salimos de forma explícita: si el puerto está ocupado o la
+            // configuración es inválida, el proceso no debe quedarse vivo.
+            process.exit(1);
         });
 
     const cerrar = async (senal) => {
