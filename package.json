@@ -6,12 +6,16 @@
   "main": "index.js",
   "scripts": {
     "start": "node servidor/server.js",
+    "grpc": "node grpc/servidor_grpc.js",
+    "grpc:cliente": "node grpc/cliente_grpc.js",
     "migrar:mysql-supabase": "node local/scripts/migrar_mysql_supabase.js"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
     "argon2": "^0.41.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",

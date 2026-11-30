@@ -1,0 +1,103 @@
+// ahi va asta arriba del todo
+// Contrato del servicio gRPC de ReciclaTech.
+// Este archivo es el "acuerdo" entre el cliente y el servidor: define los
+// mensajes (datos) y los métodos (operaciones) que se pueden invocar de forma
+// remota. Al modificarlo hay que regenerar/recargar el cliente y el servidor,
+// porque ambos leen este mismo archivo al arrancar.
+syntax = "proto3";
+
+package reciclatech;
+
+// Servicio principal. Expone la información pública de los centros de acopio
+// que la aplicación web ya guarda en PostgreSQL (Supabase).
+service ReciclaTech {
+  // Comprueba que el servidor gRPC está vivo y que puede hablar con la base.
+  rpc Salud (Vacio) returns (EstadoSalud);
+
+  // Devuelve todos los tipos de residuo electrónico aceptados.
+  rpc ListarResiduos (Vacio) returns (ListaResiduos);
+
+  // Devuelve los centros de acopio, con filtros opcionales por alcaldía,
+  // tipo de residuo o texto libre (nombre, colonia o calle).
+  rpc ListarPuntos (FiltroPuntos) returns (ListaPuntos);
+
+  // Devuelve un centro de acopio concreto por su identificador.
+  rpc ObtenerPunto (PeticionId) returns (Punto);
+
+  // Devuelve conteos generales para el panel de administración.
+  rpc Estadisticas (Vacio) returns (EstadisticasRespuesta);
+}
+
+// Mensaje vacío para métodos que no necesitan parámetros.
+message Vacio {}
+
+message EstadoSalud {
+  bool ok = 1;              // true si el servicio y la base responden.
+  string mensaje = 2;       // texto legible para personas.
+  string servicio = 3;      // nombre del servicio que contestó.
+  string version = 4;       // versión del contrato/servicio.
+  string generado_en = 5;   // fecha y hora ISO-8601 de la respuesta.
+}
+
+message PeticionId {
+  int64 id = 1;
+}
+
+message FiltroPuntos {
+  string alcaldia = 1;          // vacío = todas las alcaldías.
+  int64 residuo_id = 2;         // 0 = cualquier tipo de residuo.
+  string texto = 3;             // búsqueda libre en nombre/calle/colonia.
+  bool incluir_pendientes = 4;  // true = también fichas no verificadas.
+}
+
+message HorarioDia {
+  string dia = 1;       // lunes, martes, ...
+  string abre = 2;      // HH:MM
+  string cierra = 3;    // HH:MM
+  bool cerrado = 4;     // true si no abre ese día.
+}
+
+message Punto {
+  int64 id = 1;
+  string nombre = 2;
+  string calle = 3;
+  string colonia = 4;
+  string alcaldia = 5;
+  string cp = 6;
+  double lat = 7;
+  double lng = 8;
+  bool tiene_ubicacion = 9;
+  repeated int64 residuos = 10;       // ids de los residuos aceptados.
+  repeated HorarioDia horarios = 11;
+  string ficha_numero = 12;
+  string ficha_estado = 13;           // pendiente | verificada
+}
+
+message ListaPuntos {
+  repeated Punto puntos = 1;
+  int32 total = 2;
+}
+
+message Residuo {
+  int64 id = 1;
+  string nombre = 2;
+}
+
+message ListaResiduos {
+  repeated Residuo residuos = 1;
+  int32 total = 2;
+}
+
+message ConteoAlcaldia {
+  string alcaldia = 1;
+  int32 puntos = 2;
+}
+
+message EstadisticasRespuesta {
+  int32 total_puntos = 1;
+  int32 puntos_verificados = 2;
+  int32 total_residuos = 3;
+  int32 total_reportes = 4;
+  repeated ConteoAlcaldia por_alcaldia = 5;
+  string generado_en = 6;
+}

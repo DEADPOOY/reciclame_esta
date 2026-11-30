@@ -132,3 +132,24 @@ aaa
 - *2* visitar la url reciclameesta.vercel.app
 
 el servidor local lo uso mas para pruebas antes de haces algun cambio en la que se muestra mas formal
+
+## gRPC (integracion con ISD)
+
+la parte de sistemas distribuidos esta en la carpeta `grpc/` y usa gRPC porque el proyecto ya esta en node.
+
+- `grpc/reciclatech.proto` = el contrato: mensajes y los 5 metodos rpc (salud, residuos, puntos, obtener punto y estadisticas)
+- `grpc/servidor_grpc.js` = el servidor, escucha en el puerto 50051 y usa la misma base de datos
+- `grpc/cliente_grpc.js` = el cliente de terminal para probar
+
+como se corre:
+
+```bash
+npm install
+npm run grpc                       # terminal 1
+npm run grpc:cliente -- salud      # terminal 2
+npm run grpc:cliente -- puntos --alcaldia "Coyoacán"
+npm run grpc:cliente -- punto 70
+npm run grpc:cliente -- estadisticas
+```
+
+el documento `ReciclaTech_Integracion_gRPC.docx` (en la raiz del proyecto) explica todo con mas detalle.
