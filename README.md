@@ -1,150 +1,116 @@
-# reciclame_esta
------------------------------------------------
-INTEGRANTES 
+<div align="center">
 
-- ***Martinez Sanchez Geraldine Melody***
-- ***Monzon Vega Ian Adolfo***
-- ***Solis Palacios Ian Yahel***
-- ***Vertiz Angeles Jose Elias Caleb***
+<img src="public/recursos/imagenes/logo.png" alt="ReciclaTech" width="96">
 
------------------------------------------------
+# ReciclaTech
 
-proyecto de la escuela sobre reciclar los residuos electronicos actualmente con muy pocos puntos y con posible escalamiento a un sistema entre usuarios
+**Encuentra dónde reciclar tu tecnología en la Ciudad de México.**
 
-queria ver como se hacia una tabla dentro del readme ya esta bueno la principal funcionalidad del proyecto es poder apoyar 
-a que las personas puedan encontrar un punto para poder des hacer los dispositivos ya que hay varias personas que tienen
-directamente residuos electronicos y esto ayuda a que sepan a donde llevarlosr
+Directorio geolocalizado de centros de acopio de residuos electrónicos, con búsqueda, mapa, horarios, filtros por tipo de dispositivo y reportes ciudadanos.
 
+[![Sitio en vivo](https://img.shields.io/badge/sitio-reciclameesta.vercel.app-128a52?style=for-the-badge&logo=vercel&logoColor=white)](https://reciclameesta.vercel.app)
+[![Landing](https://img.shields.io/badge/landing-GitHub%20Pages-0d7344?style=for-the-badge&logo=githubpages&logoColor=white)](https://deadpooy.github.io/reciclame_esta/)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](package.json)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-3ecf8e?style=for-the-badge&logo=supabase&logoColor=white)](supabase/supabase_schema.sql)
 
-| Columna 1 | Columna 2 | Columna 3 |
-| --------- | --------- | --------- |
-| Fila 1 A  | Fila 1 B  | Fila 1 C  |
-| Fila 2 A  | Fila 2 B  | Fila 2 C  |
+</div>
 
+![Página de inicio de ReciclaTech](docs/capturas/inicio-completo.png)
 
--- ------------------------------------------------------------
-- ReciclaTech · Centros de acopio de EJEMPLO
--- ------------------------------------------------------------
-Estos NO son centros reales, son datos para probar el sitio.
-los datos usados dentro del proyecto no son reales y estan dentro de
+## Enlaces
 
-- datos_de_ejemplo
-
-Ejecutar con:
-  mysql -h 127.0.0.1 -u reciclatech -p091119 < bd/datos_ejemplo.sql
-  o desde dentro de MySQL:
-  SOURCE /ruta/al/proyecto/bd/datos_ejemplo.sql;
-
-- actualizacion del 16/11/26
-    la parte pricipal de los html son funcionales y realmente sirven agregue el js de paginas
-
-
-## JAVA SCRIPT
-
-- *pagina.js*, *datos.js*, *app.js*
--- -------------------------------------------------------------
-
-### paginas.js
-- el archivo pagina.js contiene la logica y el comportamiento que deberia de hacer los html *espere un poco antes de buscar este archivo*
-
-#### Para qué sirve
-
-- Se ejecuta según la propiedad data-pagina del <"body"> de cada HTML.
-- Conecta los formularios y botones con las funciones de API y App.
-- Valida datos introducidos por usuarios y administradores.
-- Genera tablas, tarjetas, resultados y detalles dinámicamente.
-- Controla búsquedas, reportes, sesiones y administración.
-
-Expone un objeto global llamado Paginas, con una función por pantalla.
-
-También incluye:
-
-- Consulta: consulta y visualiza puntos.
-- Buscar: muestra resultados y filtros.
-- Filtro: permite filtrar por tipo de residuo.
-- Punto: muestra la información detallada de un centro.
-- Horarios: consulta horarios.
-- Reporte: envía una incidencia sobre un centro.
-
-#### Funciones administrativas
-
-- MenuAdmin: muestra estadísticas y la bitácora.
-- AdmPuntos: crea, edita y elimina puntos.
-- Ficha: verifica o revoca la ficha oficial de un punto.
-- AdmResiduos: administra los residuos aceptados.
-- AdmHorarios: configura los horarios.
-- AdmUbicacion: administra dirección y coordenadas.
-- AdmReportes: revisa, da de alta o elimina reportes.
-
-En resumen, este archivo es el **controlador principal de todas las vistas** de la aplicación.
-
- al principio tenia pensado que dejaria un script directamente solo con eso pero la verdad es que me confundia un chingo y cuando sucedia un error me perdia un chingo por eso quedo dividido en 3
-
-disculpen aun no se como mandar a vinculos asi que dejare el nombre exacto pero hey de algo me va a servir aprender hacer tablas
-
-| *Archivo* | *Descripcion* |
+| | |
 | --- | --- |
-| `paginas_publicas.js`| no hay mucho que explicar ya esta explicado pero esto es para el publico general usuarios sin login |
-| `paginas_pa_admins.js` | lo mismo no hay muchoq ue explicar pero esto controla la parte de los admins  |
-| `paginas_usuarios.js` | alch me mame con el nombre XD pero ni pedo es lo mismo pero gestiona las de los usuarios :3 |
+| **Aplicación** | <https://reciclameesta.vercel.app> |
+| **Landing del proyecto** | <https://deadpooy.github.io/reciclame_esta/> |
+| **Repositorio** | <https://github.com/DEADPOOY/reciclame_esta> |
+| **Documento gRPC** | [`ReciclaTech_Integracion_gRPC.docx`](ReciclaTech_Integracion_gRPC.docx) |
 
-antes de continuar tuve que cambiar el nombre de la carpeta de js porque cuando agregue nuevos se me hacia muy tedioso estar escribiendo todo de nuez
+## Sobre el proyecto
 
-### datos.js
-datos por dios datos digamos que es aca lo mero bueno y lo cabron porque son los datos que se necesitan usar en la pagina web directos haciendo mejor su funcionamiento aparte apa eso les va a ayudar para las apis en postman es para ver si si jala o nomas puro vendehumo alch
+Proyecto escolar sobre el reciclaje de residuos electrónicos. Existen pocos puntos de acopio conocidos y la información está dispersa; ReciclaTech reúne los centros de la CDMX en un solo lugar para que cualquier persona sepa a dónde llevar celulares, laptops, baterías, cables y otros dispositivos cuando ya no sirven.
 
-### app.js
-*** matenme porfavor ***
-bueno vamos a lo que es directamente esta madre es cosas utiles para las paginas como el mapa y asi mero jejeje
+- **Público general (sin cuenta):** buscar centros por nombre, colonia o alcaldía, filtrar por tipo de residuo, ver el mapa, consultar horarios y la ficha de cada centro, y calcular el punto más cercano con geolocalización.
+- **Usuarios registrados:** todo lo anterior más el envío de reportes sobre incidencias en los centros y el seguimiento de las respuestas del administrador.
+- **Administradores:** alta y edición de puntos en un asistente de 4 pasos, verificación de fichas oficiales, catálogo de residuos, horarios, ubicación, bandeja de reportes y bitácora de cambios.
 
-ya dormi asi que sigamos
+> Los centros que aparecen en la aplicación son **datos de ejemplo** para probar el sistema; no corresponden a centros reales.
 
-### validaciones.js
-ahora si esta madre es p que no puedan hacer sus mamadas y sobre todo que jale chido la base de datos no quiero que me la deshagan segun yo las validaciones deberia de ser aca lo cabron porque alch sin eso se me jode todo jejejejeje
+## Capturas
 
-## el pinchi server
-
-ps hay dos archivos vamos directo esta madre
-
-| Archivo | Detalles |
+| | |
 | --- | --- |
-| `server.js` | no hay mucho que explicar pero el funcionaiento principal es que son directamente parametros para llamar y que funcionen de manera correcta las paginas al igual que si tienen un fallo lo puedan decir abiertamente |
-| `base_datos.js` | es ahora si que la base de datos es para que la llame y funcione que busque todo lo necesario y lo traiga al frente |
+| ![Buscar por cercanía](docs/capturas/buscar.png) Búsqueda con filtros y orden por cercanía | ![Centros en el mapa](docs/capturas/centros.png) Mapa de centros de acopio |
+| ![Ficha del centro](docs/capturas/punto.png) Ficha del centro con residuos y horarios | ![Panel de administración](docs/capturas/panel-admin.png) Panel de administración |
+| ![Modo oscuro](docs/capturas/inicio-oscuro.png) Tema oscuro | ![Móvil](docs/capturas/movil-inicio.png) Diseño adaptable a celular |
 
-y con esto marcariamos el punto final de este bonito proyecto ya como ultimo lo ultimo son pequeños cambios que are talvez muy necesarios pero al final ya estan casi todos hechos
+Todas las capturas están en [`docs/capturas/`](docs/capturas/) y se muestran con más detalle en la [landing publicada en GitHub Pages](https://deadpooy.github.io/reciclame_esta/).
 
-ahora si que meti vercel y supabase 
+## Tecnologías
 
-supabase controla la abse y los logins
+| Capa | Tecnología |
+| --- | --- |
+| Frontend | HTML, CSS y JavaScript sin frameworks (módulos propios) |
+| Servidor | Node.js + Express 4, sesiones con cookie y `argon2` para contraseñas |
+| Seguridad | `helmet` con Content Security Policy estricta (solo recursos propios), `express-rate-limit` y validación en cliente y servidor |
+| Base de datos | PostgreSQL en Supabase (`pg`) |
+| Servicio distribuido | gRPC (`@grpc/grpc-js` + `@grpc/proto-loader`) |
+| Despliegue web | Vercel (`vercel.json` → `index.js` → `servidor/server.js`) |
 
-vercel es el dominio publico asi bn vergas
+## Estructura del repositorio
 
-bueno ahora si este es el final me diverti y me gusto gracias por todo
+```text
+reciclame_esta/
+├── public/                    # Sitio web (HTML, CSS, JS, fuentes, imágenes)
+│   ├── publico/               # Inicio, login y registro
+│   ├── usuarios/              # Menú, búsqueda, mapa, filtros, ficha, horarios, reportes
+│   ├── admin/                 # Panel, puntos, ficha, residuos, horarios, ubicación, reportes
+│   └── recursos/
+│       ├── css/estilos.css    # Sistema visual (tema claro/oscuro)
+│       ├── js/                # app.js, datos.js, validaciones.js y páginas por rol
+│       ├── fuentes/           # Inter y Plus Jakarta Sans (locales)
+│       └── imagenes/
+├── servidor/                  # server.js (API REST), base_datos.js, origenes.js
+├── grpc/                      # Contrato .proto, servidor y cliente gRPC
+├── supabase/                  # Esquema SQL, datos de ejemplo y certificado
+├── local/                     # Scripts de migración MySQL → Supabase
+├── docs/                      # Capturas y fuentes para la landing
+├── index.html                 # Landing publicada en GitHub Pages
+├── ReciclaTech_Integracion_gRPC.docx
+└── package.json
+```
 
+## Cómo ejecutarlo
 
-que gracias putas soy la puta mera cabra y me la pela todo
-
-yujuuuuuuuuuuuuuuu
-
-aaa
-**psd: actaulmente hay dos formas de inciar el proyecto**
-- *1* npm start en la carpeta del proyecto en una terminal
-- *2* visitar la url reciclameesta.vercel.app
-
-el servidor local lo uso mas para pruebas antes de haces algun cambio en la que se muestra mas formal
-
-## gRPC (integracion con ISD)
-
-la parte de sistemas distribuidos esta en la carpeta `grpc/` y usa gRPC porque el proyecto ya esta en node.
-
-- `grpc/reciclatech.proto` = el contrato: mensajes y los 5 metodos rpc (salud, residuos, puntos, obtener punto y estadisticas)
-- `grpc/servidor_grpc.js` = el servidor, escucha en el puerto 50051 y usa la misma base de datos
-- `grpc/cliente_grpc.js` = el cliente de terminal para probar
-
-como se corre:
+Requisitos: Node.js 18 o superior y una base PostgreSQL (Supabase).
 
 ```bash
+# 1. Clonar e instalar
+git clone https://github.com/DEADPOOY/reciclame_esta.git
+cd reciclame_esta
 npm install
+
+# 2. Configurar variables de entorno
+cp .env.example .env    # edita DATABASE_URL y SESSION_SECRET
+
+# 3. Preparar la base de datos (Supabase)
+#    aplica supabase/supabase_schema.sql y supabase/puntos_reales.sql
+
+# 4. Levantar el sitio
+npm start               # http://localhost:3000
+```
+
+La otra forma de usarlo es directamente en producción: <https://reciclameesta.vercel.app>. El servidor local se usa sobre todo para probar cambios antes de subirlos.
+
+## Servicio gRPC
+
+La parte de Sistemas Distribuidos vive en `grpc/` y reutiliza la misma base de datos:
+
+- `grpc/reciclatech.proto` — contrato con los 5 métodos RPC (`salud`, `residuos`, `puntos`, `obtenerPunto` y `estadisticas`).
+- `grpc/servidor_grpc.js` — servidor gRPC en el puerto `50051`.
+- `grpc/cliente_grpc.js` — cliente de terminal para probarlo.
+
+```bash
 npm run grpc                       # terminal 1
 npm run grpc:cliente -- salud      # terminal 2
 npm run grpc:cliente -- puntos --alcaldia "Coyoacán"
@@ -152,4 +118,30 @@ npm run grpc:cliente -- punto 70
 npm run grpc:cliente -- estadisticas
 ```
 
-el documento `ReciclaTech_Integracion_gRPC.docx` (en la raiz del proyecto) explica todo con mas detalle.
+El documento [`ReciclaTech_Integracion_gRPC.docx`](ReciclaTech_Integracion_gRPC.docx) explica la integración con más detalle.
+
+## Cómo está organizado el frontend
+
+El frontend no usa frameworks: cada HTML declara su pantalla con `data-pagina` en el `<body>` y los módulos de JavaScript conectan formularios, botones y tablas con la API y con las utilidades de `App`.
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| `public/recursos/js/datos.js` | Datos y catálogos base para las pantallas |
+| `public/recursos/js/app.js` | Utilidades compartidas: sesión, iconos SVG, layout, tarjetas, validaciones visuales, mapa y geolocalización |
+| `public/recursos/js/validaciones.js` | Reglas de validación de formularios |
+| `public/recursos/js/paginas_publicas.js` | Inicio, login, registro |
+| `public/recursos/js/paginas_usuarios.js` | Consulta, búsqueda, filtros, ficha, horarios y reportes |
+| `public/recursos/js/paginas_pa_admins.js` | Panel y pantallas de administración |
+
+En el servidor, `servidor/server.js` expone los endpoints REST y `servidor/base_datos.js` concentra las consultas a la base de datos.
+
+## Equipo
+
+Proyecto escolar desarrollado por:
+
+- **Martínez Sánchez Geraldine Melody**
+- **Monzón Vega Ian Adolfo**
+- **Solís Palacios Ian Yahel**
+- **Vértiz Ángeles José Elías Caleb**
+
+Hecho en la Ciudad de México.

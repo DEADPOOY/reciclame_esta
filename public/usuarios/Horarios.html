@@ -14,14 +14,31 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<h1>Consultar horarios</h1>
-<div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:1rem;max-width:720px">
-  <div class="campo" style="flex:1 1 320px;margin:0"><label for="punto">Centro de acopio</label><select id="punto"></select></div>
-  <button class="btn" id="consultar" type="button">Consultar</button>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Horarios</p>
+    <h1>Consultar horarios</h1>
+    <p class="suave">Elige un centro de acopio para ver su horario de atención de la semana. El día de hoy aparece resaltado.</p>
+  </div>
 </div>
+
+<section class="tarjeta selector-horario">
+  <div class="campo-ico" style="flex:1 1 320px">
+    <span data-ico="edificio"></span>
+    <label class="sr-only" for="punto">Centro de acopio</label>
+    <select id="punto"></select>
+  </div>
+  <button class="btn" id="consultar" type="button"><span data-ico="reloj"></span> Consultar</button>
+</section>
+
 <div class="dos-col">
   <div id="tabla"></div>
-  <aside class="tarjeta panel"><h3>Recuerda</h3><p class="suave chico">Los horarios son los registrados y actualizados por el administrador del centro.</p></aside>
+  <aside class="tarjeta panel">
+    <div class="icono" aria-hidden="true"><span data-ico="alerta"></span></div>
+    <h3>Recuerda</h3>
+    <p class="suave chico">Los horarios son los registrados y actualizados por el administrador del centro. Si notas algo distinto, puedes generar un reporte para que lo revisemos.</p>
+    <a class="enlace-ver" href="Reporte.html">Generar reporte</a>
+  </aside>
 </div>
 
 </main>

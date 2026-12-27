@@ -7,6 +7,41 @@
 const App = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Iconos de línea (SVG en línea, sin recursos externos).
+  const TRAZOS = {
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    buscar: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    filtro: '<path d="M4 6h16M7 12h10M10 18h4"/><circle cx="8" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/>',
+    reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    reciclar: '<path d="m7 19-3-3 3-3"/><path d="M4 16h9a4 4 0 0 0 3.5-2"/><path d="m17 5 3 3-3 3"/><path d="M20 8h-9a4 4 0 0 0-3.5 2"/><path d="m9 15 3-3 3 3"/>',
+    escudo: '<path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+    inicio: '<path d="m3 10 9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+    edificio: '<path d="M4 21V5l8-3 8 3v16"/><path d="M2 21h20"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/>',
+    capas: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5"/>',
+    mapa: '<path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+    bandera: '<path d="M5 21V4"/><path d="M5 5c4-2 8 2 14 0v9c-6 2-10-2-14 0"/>',
+    usuarios: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><path d="M16 5.2a3.4 3.4 0 0 1 0 5.6M18 15.3c2 .7 3.2 2.2 3.5 4.7"/>',
+    documento: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/>',
+    check: '<path d="m5 12 4.5 4.5L19 7"/>',
+    flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    alerta: '<path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.5v.5"/>',
+    corazon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    rayo: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>',
+    telefono: '<path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/>',
+    ojo: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+    'ojo-off': '<path d="m3 3 18 18"/><path d="M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.5 6.9A17.3 17.3 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    mas: '<path d="M12 5v14M5 12h14"/>',
+    chevron: '<path d="m9 6 6 6-6 6"/>',
+    camion: '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    hoja: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15"/><path d="M5 19c3-5 7-8 11-10"/>',
+    grafico: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    correo: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    llave: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M14 9l2 2"/>'
+  };
+  const icono = (nombre, clase) => '<svg class="ico' + (clase ? ' ' + clase : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (TRAZOS[nombre] || '') + '</svg>';
   const parametro = (n) => new URLSearchParams(location.search).get(n);
   const archivoActual = () => location.pathname.split('/').pop() || 'Index.html';
   const seccionActual = () => location.pathname.split('/').slice(-2, -1)[0];
@@ -78,18 +113,34 @@ const App = (() => {
         rutaPublica('Registro.html') + '">Registrarse</a>';
     }
     const destino = s ? menuPorRol(s.rol) : rutaPublica('Index.html');
-    const botonTema = '<button class="btn-tema" id="btn-tema" type="button" aria-label="Activar modo oscuro" aria-pressed="false">Oscuro</button>';
+    const botonTema = '<button class="btn-tema" id="btn-tema" type="button" aria-label="Activar modo oscuro" aria-pressed="false">' + icono('luna') + '<span>Oscuro</span></button>';
     return '<div class="cabecera-in"><a class="logo" href="' + destino + '" aria-label="ReciclaTech"><img class="logo-marca" src="/recursos/imagenes/logo.png" alt="" aria-hidden="true">eciclaTech</a>' +
-      '<button class="menu-toggle" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false">Menú</button>' +
+      '<button class="menu-toggle" id="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false">' + icono('filtro') + ' Menú</button>' +
       '<nav class="nav" aria-label="Principal">' + nav + '</nav><div class="acciones">' + acc + botonTema + '</div></div>';
   }
 
   function pintarMenuAdmin(activo) {
-    const items = [['MenuAdmin.html', 'Inicio'], ['AdmPuntos.html', 'Puntos de recepción'], ['Ficha.html', 'Ficha del punto'],
-      ['AdmResiduos.html', 'Tipos de residuos'], ['AdmHorarios.html', 'Horarios'], ['AdmUbicacion.html', 'Ubicación'],
-      ['AdmReportes.html', 'Reportes']];
-    return '<nav aria-label="Administración">' + items.map((i) =>
-      '<a href="' + rutaAdmin(i[0]) + '"' + (activo === i[0] ? ' class="activo" aria-current="page"' : '') + '>' + i[1] + '</a>').join('') + '</nav>';
+    const items = [['MenuAdmin.html', 'Inicio', 'inicio'], ['AdmPuntos.html', 'Puntos de recepción', 'edificio'], ['Ficha.html', 'Ficha del punto', 'escudo'],
+      ['AdmResiduos.html', 'Tipos de residuos', 'capas'], ['AdmHorarios.html', 'Horarios', 'reloj'], ['AdmUbicacion.html', 'Ubicación', 'mapa'],
+      ['AdmReportes.html', 'Reportes', 'bandera']];
+    return '<p class="menu-admin-titulo">Administración</p>' + items.map((i) =>
+      '<a href="' + rutaAdmin(i[0]) + '"' + (activo === i[0] ? ' class="activo" aria-current="page"' : '') + '>' + icono(i[2]) + i[1] + '</a>').join('');
+  }
+
+  function pintarPie(s) {
+    const explorar = [['pub:Index.html', 'Inicio'], ['usu:Buscar.html', 'Buscar puntos'], ['usu:Consulta.html', 'Centros de acopio'], ['usu:Horarios.html', 'Horarios'], ['usu:Filtro.html', 'Filtrar por dispositivo']];
+    const cuenta = s
+      ? [['menu:' + menuPorRol(s.rol), 'Mi panel'], ['Reporte.html', 'Generar reporte']]
+        .concat(s.rol === 'admin' ? [['admin:MenuAdmin.html', 'Administración']] : [])
+      : [['pub:Login.html', 'Iniciar sesión'], ['pub:Registro.html', 'Crear cuenta'], ['Reporte.html', 'Generar reporte']];
+    const urlCuenta = (clave) => clave.startsWith('menu:') ? clave.slice(5) : clave.startsWith('admin:') ? rutaAdmin(clave.slice(6)) : clave.startsWith('pub:') ? rutaPublica(clave.slice(4)) : rutaUsuario(clave);
+    return '<div class="pie-in">' +
+      '<div><a class="pie-marca" href="' + rutaPublica('Index.html') + '"><img src="/recursos/imagenes/logo.png" alt="">eciclaTech</a>' +
+      '<p class="pie-desc">Localiza centros de acopio de residuos electrónicos en la Ciudad de México, filtra por tipo de dispositivo y reporta incidencias para mantener la información al día.</p></div>' +
+      '<div><h4>Explorar</h4>' + explorar.map((i) => '<a class="pie-enlace" href="' + (i[0].startsWith('pub:') ? rutaPublica(i[0].slice(4)) : rutaUsuario(i[0].slice(4))) + '">' + i[1] + '</a>').join('') + '</div>' +
+      '<div><h4>Cuenta</h4>' + cuenta.map((i) => '<a class="pie-enlace" href="' + urlCuenta(i[0]) + '">' + i[1] + '</a>').join('') +
+      '<a class="pie-enlace" href="https://github.com/DEADPOOY/reciclame_esta" target="_blank" rel="noopener">Repositorio en GitHub</a></div>' +
+      '</div><div class="pie-base"><span>© ' + new Date().getFullYear() + ' ReciclaTech · Proyecto escolar</span><span>Hecho en la Ciudad de México</span></div>';
   }
 
   function armarLayout() {
@@ -99,7 +150,24 @@ const App = (() => {
     const lateral = document.getElementById('menu-admin');
     if (lateral) { lateral.className = 'menu-admin'; lateral.innerHTML = pintarMenuAdmin(activo); }
     const pie = document.getElementById('pie');
-    if (pie) { pie.className = 'pie'; pie.textContent = 'ReciclaTech · Localización y consulta de puntos de recepción de residuos tecnológicos · Ciudad de México'; }
+    if (pie) { pie.className = 'pie'; pie.innerHTML = pintarPie(s); }
+    // Los huecos <span data-ico="nombre"> se reemplazan por su icono SVG en línea.
+    document.querySelectorAll('[data-ico]').forEach((hueco) => {
+      hueco.outerHTML = icono(hueco.dataset.ico, hueco.dataset.icoClase || '');
+    });
+    // Botones para mostrar u ocultar la contraseña en los formularios de acceso.
+    document.querySelectorAll('.ver-pass').forEach((b) => {
+      const input = b.closest('.campo-password') ? b.closest('.campo-password').querySelector('input') : null;
+      if (!input) return;
+      const pintarBoton = () => {
+        const visible = input.type === 'text';
+        b.innerHTML = icono(visible ? 'ojo-off' : 'ojo');
+        b.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        b.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      };
+      b.addEventListener('click', () => { input.type = input.type === 'password' ? 'text' : 'password'; pintarBoton(); input.focus(); });
+      pintarBoton();
+    });
     const salir = document.getElementById('btn-salir');
     if (salir) salir.addEventListener('click', () => ejecutar(async () => {
       await API.cerrarSesion();
@@ -113,7 +181,7 @@ const App = (() => {
     if (btnTema) {
       const sincronizarTema = () => {
         const oscuro = document.documentElement.dataset.tema === 'oscuro';
-        btnTema.textContent = oscuro ? 'Claro' : 'Oscuro';
+        btnTema.innerHTML = icono(oscuro ? 'sol' : 'luna') + '<span>' + (oscuro ? 'Claro' : 'Oscuro') + '</span>';
         btnTema.setAttribute('aria-label', oscuro ? 'Activar modo claro' : 'Activar modo oscuro');
         btnTema.setAttribute('aria-pressed', oscuro ? 'true' : 'false');
         btnTema.title = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
@@ -142,10 +210,25 @@ const App = (() => {
 // no pienso explicar lo anterior porque se netiende y alch ya me dio hueva pa
 
   // aqui esta lo mero bueno loq eu ocupan las paginas y el pinche mapa de meirda
-  const chipsResiduos = (p) => p.residuos.map((id) => '<span class="chip">' + esc(API.nombreResiduo(id)) + '</span>').join('') ||
-    '<span class="suave chico">Sin tipos de residuo registrados</span>';
+  const chipsResiduos = (p, max) => {
+    const lista = Array.isArray(p.residuos) ? p.residuos : [];
+    const visibles = max ? lista.slice(0, max) : lista;
+    const resto = lista.length - visibles.length;
+    const html = visibles.map((id) => '<span class="chip">' + esc(API.nombreResiduo(id)) + '</span>').join('') +
+      (resto > 0 ? '<span class="chip chip-mas" title="Este centro recibe ' + lista.length + ' tipos de residuos">+' + resto + ' más</span>' : '');
+    return html || '<span class="suave chico">Sin tipos de residuo registrados</span>';
+  };
   const badgeFicha = (p) => p.ficha.estado === 'verificada'
     ? '<span class="insignia ok">Ficha verificada</span>' : '<span class="insignia pend">Ficha pendiente</span>';
+  // Tarjeta de centro de acopio reutilizable en inicio, búsqueda y filtros.
+  const tarjetaPunto = (p, extra) => '<article class="punto-card" data-id="' + p.id + '">' +
+    '<div class="punto-card-top"><div class="punto-ico">' + icono('edificio') + '</div>' +
+    '<div class="punto-info"><h3>' + esc(p.nombre) + '</h3>' +
+    '<p class="punto-dir">' + icono('pin') + '<span>' + esc(API.dirCompleta(p)) + '</span></p></div>' +
+    (extra || '') + '</div>' +
+    '<div class="chips">' + chipsResiduos(p, 4) + '</div>' +
+    '<div class="acciones-card"><span class="suave chico">' + esc(p.alcaldia || 'CDMX') + '</span>' +
+    '<span><a class="btn sec chico" href="' + rutaUsuario('Punto.html?id=' + p.id) + '">Ver información</a></span></div></article>';
   const coordenadasValidas = (p) => p && p.lat != null && p.lng != null &&
     Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng));
   const consultaMapa = (p) => {
@@ -235,13 +318,15 @@ const App = (() => {
       const mapa = urlMapaGrande(mejor.p);
       mostrar('', 'info');
       resultado.innerHTML = '<article class="punto-card cerca-card">' +
-        '<div class="cerca-titulo"><h3>' + esc(mejor.p.nombre) + '</h3>' +
+        '<div class="punto-card-top"><div class="punto-ico">' + icono('pin') + '</div>' +
+        '<div class="punto-info"><div class="cerca-titulo"><h3>' + esc(mejor.p.nombre) + '</h3>' +
         '<span class="insignia ok">A ' + mejor.km.toFixed(1) + ' km' + aproximada + '</span></div>' +
-        '<div class="suave chico">' + esc(API.dirCompleta(mejor.p)) + '</div>' +
-        '<div class="acciones-card"><span>' + chipsResiduos(mejor.p) + '</span>' +
+        '<p class="punto-dir">' + esc(API.dirCompleta(mejor.p)) + '</p></div></div>' +
+        '<div class="chips">' + chipsResiduos(mejor.p, 4) + '</div>' +
+        '<div class="acciones-card"><span></span>' +
         '<span><a class="btn sec chico" href="' + rutaUsuario('Punto.html?id=' + mejor.p.id) + '">Ver información</a> ' +
         '<a class="btn chico" href="' + mapa + '" target="_blank" rel="noopener">Cómo llegar</a></span></div>' +
-        (mejor.c.exacta ? '' : '<p class="suave chico" style="margin:.5rem 0 0">La distancia es aproximada porque el centro aún no tiene coordenadas exactas; se calculó con el centro de su alcaldía.</p>') +
+        (mejor.c.exacta ? '' : '<p class="suave chico" style="margin:0">La distancia es aproximada porque el centro aún no tiene coordenadas exactas; se calculó con el centro de su alcaldía.</p>') +
         '</article>';
     }
 
@@ -263,8 +348,15 @@ const App = (() => {
       );
     });
   }
-  const tablaHorario = (p) => '<div class="tabla-wrap"><table><thead><tr><th>Día</th><th>Horario de atención</th></tr></thead><tbody>' +
-    API.DIAS.map((d) => '<tr><td>' + API.NOMBRE_DIA[d] + '</td><td>' + API.fmtDia(p.horarios[d]) + '</td></tr>').join('') + '</tbody></table></div>';
+  const tablaHorario = (p) => {
+    const hoy = (new Date().getDay() + 6) % 7;
+    return '<div class="tabla-wrap"><table class="tabla-horario"><thead><tr><th>Día</th><th>Horario de atención</th></tr></thead><tbody>' +
+      API.DIAS.map((d, i) => {
+        const h = p.horarios[d];
+        const valor = h && h.cerrado ? '<span class="chip">Cerrado</span>' : API.fmtDia(h);
+        return '<tr' + (i === hoy ? ' class="hoy"' : '') + '><td>' + API.NOMBRE_DIA[d] + (i === hoy ? '<span class="etiqueta-hoy">Hoy</span>' : '') + '</td><td>' + valor + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  };
   const opcionesPuntos = (lista, sel, ph) => '<option value="">' + esc(ph || 'Seleccione un punto de recepción') + '</option>' +
     lista.map((p) => '<option value="' + p.id + '"' + (String(sel) === String(p.id) ? ' selected' : '') + '>' + esc(p.nombre) + '</option>').join('');
   const opcionesLista = (lista, sel, ph) => '<option value="">' + esc(ph) + '</option>' +
@@ -274,7 +366,8 @@ const App = (() => {
   function marcar(campo, msg) {
     campo.classList.toggle('invalido', !!msg);
     campo.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    const e = campo.parentElement.querySelector('.error-campo');
+    const cont = campo.closest('.campo') || campo.parentElement;
+    const e = cont ? cont.querySelector('.error-campo') : null;
     if (e) e.textContent = msg || '';
   }
   function limpiarMarcas(form) { form.querySelectorAll('.invalido').forEach((c) => marcar(c, '')); }
@@ -312,7 +405,7 @@ const App = (() => {
     });
   }
 
-  return { esc, parametro, aviso, avisoDiferido, menuPorRol, chipsResiduos, badgeFicha, urlMapa, urlMapaGrande,
+  return { esc, icono, parametro, aviso, avisoDiferido, menuPorRol, chipsResiduos, badgeFicha, tarjetaPunto, urlMapa, urlMapaGrande,
     tablaHorario, opcionesPuntos, opcionesLista, marcar, limpiarMarcas, requerido, mensaje, ejecutar
     };
 })();

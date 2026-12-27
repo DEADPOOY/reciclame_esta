@@ -17,6 +17,7 @@ Object.assign(window.Paginas, (() => {
         $('s-puntos').textContent = pts.length;
         $('s-reportes').textContent = API.reportes().filter((r) => r.estado === 'Nuevo').length;
         $('s-fichas').textContent = pts.filter((p) => p.ficha.estado !== 'verificada').length;
+        if ($('s-residuos')) $('s-residuos').textContent = API.residuos().length;
         const b = API.bitacora().slice(0, 8);
         $('bitacora').innerHTML = b.length
             ? '<div class = "tabla-wrap"><table><thead><tr><th>Fecha</th><th>Administrador</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>' +
@@ -28,6 +29,7 @@ Object.assign(window.Paginas, (() => {
     function AdmPuntos() {
       function tabla() {
         const pts = API.todos();
+        if ($('conteo-puntos')) $('conteo-puntos').textContent = pts.length + (pts.length === 1 ? ' punto' : ' puntos');
         $('tbody').innerHTML = pts.map((p) => '<tr><td>' + E(p.nombre) + '</td><td>' + E(p.alcaldia) + '</td><td>' + App.badgeFicha(p) +
           '</td><td><a class="btn sec chico" href="AdmPuntoNuevo.html?id=' + p.id + '">Editar</a>' +
           '<button class="btn peligro chico" data-el="' + p.id + '" type="button">Eliminar</button></td></tr>').join('') ||
@@ -367,14 +369,16 @@ Object.assign(window.Paginas, (() => {
       const r = API.reportes().find((x) => x.id === id); const d = $('detalle');
       if (!r) { d.hidden = true; return; }
       d.hidden = false;
-      d.innerHTML = '<h2>Reporte #' + r.id + '</h2><p><strong>Centro de acopio:</strong> ' + E(r.puntoNombre) +
-        '<br><strong>Usuario:</strong> ' + E(r.usuario) +
-        '<br><strong>Fecha:</strong> ' + API.fmtFecha(r.fecha) +
-        '<br><strong>Motivo:</strong> ' + E(r.motivo) +
-        '<br><strong>Estado:</strong> <span class="insignia ' + claseEstado(r.estado) + '">' + E(r.estado) + '</span>' +
-        '</p><p><strong>Descripción del usuario:</strong><br>' + E(r.descripcion) + '</p>' +
-        '<p><strong>Respuesta actual del administrador:</strong><br>' +
-        (r.respuestaAdmin ? E(r.respuestaAdmin) : '<span class="suave">Sin respuesta registrada.</span>') + '</p>' +
+      d.innerHTML = '<div class="cabecera-form"><h2>Reporte #' + r.id + '</h2><span class="insignia ' + claseEstado(r.estado) + '">' + E(r.estado) + '</span></div>' +
+        '<dl class="detalle-reporte">' +
+        '<div><dt>Centro de acopio</dt><dd>' + E(r.puntoNombre) + '</dd></div>' +
+        '<div><dt>Usuario</dt><dd>' + E(r.usuario) + '</dd></div>' +
+        '<div><dt>Fecha</dt><dd>' + API.fmtFecha(r.fecha) + '</dd></div>' +
+        '<div><dt>Motivo</dt><dd>' + E(r.motivo) + '</dd></div>' +
+        '</dl>' +
+        '<div class="bloque-texto"><h3>Descripción del usuario</h3><p>' + E(r.descripcion) + '</p></div>' +
+        '<div class="bloque-texto"><h3>Respuesta actual del administrador</h3><p>' +
+        (r.respuestaAdmin ? E(r.respuestaAdmin) : '<span class="suave">Sin respuesta registrada.</span>') + '</p></div>' +
         '<form id="form-respuesta-reporte" novalidate>' +
         '<div class="campo"><label for="respuesta-admin">Explicación para el usuario</label>' +
         '<textarea id="respuesta-admin" name="respuesta" rows="3" maxlength="500" placeholder="Explica por qué se aprueba o por qué se devuelve el reporte.">' +

@@ -14,18 +14,38 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<h1>Buscar puntos de recepción</h1>
-<form id="form-buscar" role="search" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem">
-  <label class="sr-only" for="q">Criterio de búsqueda</label>
-  <input type="search" id="q" placeholder="Criterio de búsqueda (nombre, colonia, alcaldía)" style="flex:1 1 320px;width:auto">
-  <button class="btn" type="submit">Buscar</button>
-  <button class="btn sec" id="btn-filtro" type="button">Filtrar por tipo de dispositivo</button>
-</form>
-<div id="filtros-activos" style="margin-bottom:.6rem"></div>
-<h2 id="cuenta">Resultados</h2>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Directorio</p>
+    <h1>Buscar puntos de recepción</h1>
+    <p class="suave">Escribe el nombre, la colonia o la alcaldía. Puedes afinar los resultados por tipo de dispositivo u ordenarlos por cercanía a tu ubicación.</p>
+  </div>
+</div>
+
+<section class="tarjeta buscador-card">
+  <form id="form-buscar" class="buscador-linea" role="search">
+    <div class="campo-ico">
+      <span data-ico="buscar"></span>
+      <label class="sr-only" for="q">Criterio de búsqueda</label>
+      <input type="search" id="q" placeholder="Nombre, colonia o alcaldía">
+    </div>
+    <button class="btn" type="submit">Buscar</button>
+    <button class="btn sec" id="btn-filtro" type="button"><span data-ico="filtro"></span> Filtrar por tipo de dispositivo</button>
+  </form>
+  <div id="filtros-activos" class="filtros-activos"></div>
+</section>
+
+<div class="resultados-cab">
+  <div>
+    <h2 id="cuenta">Resultados</h2>
+    <p class="suave chico" id="estado-busqueda" role="status"></p>
+  </div>
+  <button class="btn sec" id="btn-cercania" type="button"><span data-ico="pin"></span> Ordenar por cercanía</button>
+</div>
 <div id="resultados" class="lista-puntos"></div>
 
 </main>
+<footer id="pie"></footer>
 <script src="/recursos/js/datos.js"></script>
 <script src="/recursos/js/app.js"></script>
 <script src="/recursos/js/validaciones.js"></script>

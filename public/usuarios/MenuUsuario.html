@@ -14,29 +14,48 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<h1 id="saludo">Bienvenido</h1>
-<p class="suave">¿Qué quieres hacer hoy?</p>
+<section class="panel-bienvenida">
+  <div>
+    <p class="eyebrow">Tu panel</p>
+    <h1 id="saludo">Bienvenido</h1>
+    <p>¿Qué quieres hacer hoy? Consulta centros de acopio, revisa horarios o reporta una incidencia.</p>
+  </div>
+  <a class="btn sec" href="Buscar.html"><span data-ico="buscar"></span> Buscar puntos</a>
+</section>
+
+<section class="rejilla c4" aria-label="Accesos rápidos">
+  <a class="tarjeta tarjeta-enlace" href="Consulta.html"><div class="icono" aria-hidden="true"><span data-ico="mapa"></span></div><h2>Centros de acopio</h2><p class="suave chico">Visualiza los puntos registrados y su ubicación en el mapa.</p><span class="mas">Explorar mapa</span></a>
+  <a class="tarjeta tarjeta-enlace" href="Buscar.html"><div class="icono" aria-hidden="true"><span data-ico="buscar"></span></div><h2>Buscar puntos</h2><p class="suave chico">Busca por nombre, colonia o alcaldía y filtra por tipo de dispositivo.</p><span class="mas">Buscar ahora</span></a>
+  <a class="tarjeta tarjeta-enlace" href="Horarios.html"><div class="icono" aria-hidden="true"><span data-ico="reloj"></span></div><h2>Consultar horarios</h2><p class="suave chico">Revisa los horarios de atención de cada punto y si hoy abre.</p><span class="mas">Ver horarios</span></a>
+  <a class="tarjeta tarjeta-enlace" href="Reporte.html"><div class="icono" aria-hidden="true"><span data-ico="bandera"></span></div><h2>Generar reporte</h2><p class="suave chico">Informa un problema sobre un centro de acopio para que lo revisemos.</p><span class="mas">Reportar</span></a>
+</section>
 
 <section class="tarjeta cerca" aria-labelledby="cerca-titulo">
   <div class="cerca-cabecera">
     <div>
-      <h2 id="cerca-titulo">Punto más cercano a tu ubicación</h2>
-      <p class="suave chico">Comparte tu ubicación y te mostramos el centro de acopio verificado más cercano.</p>
+      <div class="cerca-icono" aria-hidden="true"><span data-ico="pin"></span></div>
+      <div>
+        <h2 id="cerca-titulo">Punto más cercano a tu ubicación</h2>
+        <p class="suave chico">Comparte tu ubicación y te mostramos el centro de acopio verificado más cercano.</p>
+      </div>
     </div>
-    <button class="btn" type="button" id="btn-mi-ubicacion">Usar mi ubicación</button>
+    <button class="btn" type="button" id="btn-mi-ubicacion"><span data-ico="pin"></span> Usar mi ubicación</button>
   </div>
   <div id="cerca-estado" class="mensaje info" role="status" hidden></div>
   <div id="cerca-resultado"></div>
 </section>
 
-<section class="rejilla c4" aria-label="Opciones">
-  <a class="tarjeta tarjeta-enlace" href="Consulta.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-c.png" alt=""></div><h2>Consultar centros de acopio</h2><p class="suave chico">Visualiza los puntos registrados y su ubicación.</p><span class="mas">Entrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="Buscar.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-b.png" alt=""></div><h2>Buscar puntos</h2><p class="suave chico">Busca por criterios y filtra por tipo de dispositivo.</p><span class="mas">Entrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="Horarios.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-h.png" alt=""></div><h2>Consultar horarios</h2><p class="suave chico">Revisa los horarios de atención de cada punto.</p><span class="mas">Entrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="Reporte.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo.png" alt=""></div><h2>Generar reporte</h2><p class="suave chico">Informa un problema sobre un centro de acopio.</p><span class="mas">Entrar ›</span></a>
+<section class="seccion" aria-labelledby="mis-reportes-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Seguimiento</p>
+      <h2 id="mis-reportes-titulo">Mis reportes</h2>
+      <p class="suave">Revisa el estado de los reportes que has enviado y la respuesta del administrador.</p>
+    </div>
+    <a class="enlace-ver" href="Reporte.html">Nuevo reporte</a>
+  </div>
+  <div id="mis-reportes"></div>
 </section>
-<h2 style="margin-top:2rem">Mis reportes</h2>
-<div id="mis-reportes"></div>
 
 </main>
 <footer id="pie"></footer>

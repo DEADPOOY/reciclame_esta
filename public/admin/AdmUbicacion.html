@@ -14,16 +14,42 @@
 <header id="cabecera"></header>
 <div class="cuerpo-admin"><aside id="menu-admin"></aside><main class="contenido" id="principal">
 
-<h1>Gestionar ubicación</h1>
-<div class="campo" style="max-width:480px"><label for="punto">Punto de recepción</label><select id="punto"></select><div class="error-campo" aria-live="polite"></div></div>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Ubicación</p>
+    <h1>Gestionar ubicación</h1>
+    <p class="suave">Actualiza la dirección y, si las tienes, las coordenadas del centro. La vista previa del mapa se actualiza mientras escribes.</p>
+  </div>
+</div>
+
+<section class="tarjeta" style="margin-bottom:1.2rem">
+  <div class="campo" style="max-width:520px;margin:0"><label for="punto">Punto de recepción</label><div class="campo-ico"><span data-ico="edificio"></span><select id="punto"></select></div><div class="error-campo" aria-live="polite"></div></div>
+</section>
+
 <div class="dos-col igual">
-  <form id="form-ubicacion" novalidate>
-<div class="campo"><label for="calle">Calle y número</label><input type="text" id="calle" name="calle" placeholder="Calle y número"><div class="error-campo" aria-live="polite"></div></div><div class="campo"><label for="colonia">Colonia</label><input type="text" id="colonia" name="colonia" placeholder="Colonia"><div class="error-campo" aria-live="polite"></div></div><div class="campo"><label for="alcaldia">Alcaldía</label><select id="alcaldia" name="alcaldia"></select><div class="error-campo" aria-live="polite"></div></div><div class="campo"><label for="cp">Código postal</label><input type="text" id="cp" name="cp" placeholder="00000" inputmode="numeric" maxlength="5"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="lat">Latitud (opcional)</label><input type="number" id="lat" name="lat" step="0.0000001" min="19" max="19.65" placeholder="19.4326"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="lng">Longitud (opcional)</label><input type="number" id="lng" name="lng" step="0.0000001" min="-99.4" max="-98.9" placeholder="-99.1332"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="fila-botones"><button class="btn" type="submit">Guardar</button><button class="btn sec" type="reset">Cancelar</button></div>
-  </form>
-  <div><iframe id="mapa" class="mapa mapa-alto" title="Vista previa de la ubicación" loading="lazy"></iframe><p class="suave chico">Vista previa según las coordenadas, el código postal o la alcaldía.</p></div>
+  <section class="tarjeta">
+    <div class="cabecera-form">
+      <h2>Dirección del centro</h2>
+      <span class="contador-pasos"><span data-ico="mapa"></span> Ubicación</span>
+    </div>
+    <form id="form-ubicacion" novalidate>
+      <div class="campo"><label for="calle">Calle y número</label><input type="text" id="calle" name="calle" placeholder="Calle y número"><div class="error-campo" aria-live="polite"></div></div>
+      <div class="campo"><label for="colonia">Colonia</label><input type="text" id="colonia" name="colonia" placeholder="Colonia"><div class="error-campo" aria-live="polite"></div></div>
+      <div class="dos-col igual">
+        <div class="campo"><label for="alcaldia">Alcaldía</label><select id="alcaldia" name="alcaldia"></select><div class="error-campo" aria-live="polite"></div></div>
+        <div class="campo"><label for="cp">Código postal</label><input type="text" id="cp" name="cp" placeholder="00000" inputmode="numeric" maxlength="5"><div class="error-campo" aria-live="polite"></div></div>
+      </div>
+      <div class="dos-col igual">
+        <div class="campo"><label for="lat">Latitud (opcional)</label><input type="number" id="lat" name="lat" step="0.0000001" min="19" max="19.65" placeholder="19.4326"><div class="error-campo" aria-live="polite"></div></div>
+        <div class="campo"><label for="lng">Longitud (opcional)</label><input type="number" id="lng" name="lng" step="0.0000001" min="-99.4" max="-98.9" placeholder="-99.1332"><div class="error-campo" aria-live="polite"></div></div>
+      </div>
+      <div class="fila-botones"><button class="btn" type="submit"><span data-ico="check"></span> Guardar ubicación</button><button class="btn sec" type="reset">Cancelar</button></div>
+    </form>
+  </section>
+  <section class="tarjeta punto-mapa-card">
+    <iframe id="mapa" class="mapa mapa-alto" title="Vista previa de la ubicación" loading="lazy"></iframe>
+    <p class="suave chico" style="margin:0">Vista previa según las coordenadas, el código postal o la alcaldía.</p>
+  </section>
 </div>
 
 </main></div>

@@ -15,19 +15,36 @@
 <main class="contenido" id="principal">
 
 <div id="contenido-punto">
-  <h1 id="p-nombre">Centro de acopio</h1>
-  <p id="p-ficha"></p>
-  <div class="dos-col igual">
-    <div>
-      <h2>Tipos de residuos que recibe</h2><div id="p-residuos" style="margin-bottom:1rem"></div>
-      <h2>Horarios de atención</h2><div id="p-horarios"></div>
-      <div class="fila-botones" style="margin-top:1rem"><a class="btn sec" id="b-horarios" href="Horarios.html">Consultar horarios</a><a class="btn" id="b-reporte" href="Reporte.html">Generar reporte</a></div>
+  <section class="punto-hero">
+    <p class="eyebrow">Centro de acopio</p>
+    <h1 id="p-nombre">Centro de acopio</h1>
+    <div class="punto-meta">
+      <span id="p-ficha"></span>
+      <p id="p-direccion"></p>
     </div>
-    <div>
+  </section>
+
+  <div class="dos-col">
+    <div class="pila">
+      <section class="tarjeta punto-bloque" aria-labelledby="t-residuos">
+        <h2 id="t-residuos"><span data-ico="capas"></span> Tipos de residuos que recibe</h2>
+        <div id="p-residuos"></div>
+      </section>
+      <section class="tarjeta punto-bloque" aria-labelledby="t-horarios">
+        <h2 id="t-horarios"><span data-ico="reloj"></span> Horarios de atención</h2>
+        <div id="p-horarios"></div>
+      </section>
+    </div>
+    <aside class="tarjeta punto-mapa-card">
       <iframe id="p-mapa" class="mapa" title="Mapa de ubicación del centro de acopio" loading="lazy"></iframe>
-      <p class="chico"><a id="p-enlace" href="#" target="_blank" rel="noopener">Abrir en el mapa</a></p>
-      <p class="suave chico" id="p-direccion"></p>
-    </div>
+      <p class="chico" style="margin-bottom:.35rem"><a id="p-enlace" href="#" target="_blank" rel="noopener"><span data-ico="mapa"></span> Abrir en el mapa</a></p>
+      <p class="suave chico" style="margin:0">La ubicación puede ser aproximada si el centro aún no tiene coordenadas exactas.</p>
+    </aside>
+  </div>
+
+  <div class="fila-botones" style="margin-top:1.4rem">
+    <a class="btn sec" id="b-horarios" href="Horarios.html"><span data-ico="reloj"></span> Consultar horarios</a>
+    <a class="btn" id="b-reporte" href="Reporte.html"><span data-ico="bandera"></span> Generar reporte</a>
   </div>
 </div>
 

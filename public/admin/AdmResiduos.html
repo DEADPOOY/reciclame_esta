@@ -14,17 +14,33 @@
 <header id="cabecera"></header>
 <div class="cuerpo-admin"><aside id="menu-admin"></aside><main class="contenido" id="principal">
 
-<h1>Gestionar tipos de residuos</h1>
-<div class="campo" style="max-width:480px"><label for="punto">Punto de recepción</label><select id="punto"></select><div class="error-campo" aria-live="polite"></div></div>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Tipos de residuos</p>
+    <h1>Gestionar tipos de residuos</h1>
+    <p class="suave">Elige un punto de recepción y marca los tipos de dispositivos que acepta. También puedes agregar nuevas categorías al catálogo.</p>
+  </div>
+</div>
+
 <section class="tarjeta">
-  <h2>Tipos de dispositivos que recibe el punto</h2>
+  <div class="campo" style="max-width:520px"><label for="punto">Punto de recepción</label><div class="campo-ico"><span data-ico="edificio"></span><select id="punto"></select></div><div class="error-campo" aria-live="polite"></div></div>
+  <div class="cabecera-form">
+    <h2>Tipos de dispositivos que recibe el punto</h2>
+    <span class="contador-pasos"><span data-ico="capas"></span> Catálogo</span>
+  </div>
   <div id="tipos" class="rejilla c2"></div>
 </section>
-<div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:start;margin-top:1rem">
-  <div class="campo" style="flex:1 1 280px;margin:0"><label class="sr-only" for="nuevo-tipo">Agregar otro tipo de residuo</label><input type="text" id="nuevo-tipo" placeholder="Agregar otro tipo de residuo"><div class="error-campo" aria-live="polite"></div></div>
-  <button class="btn sec" id="agregar" type="button">Agregar</button>
-</div>
-<div class="fila-botones"><button class="btn" id="guardar" type="button">Guardar</button><button class="btn sec" id="cancelar" type="button">Cancelar</button></div>
+
+<section class="tarjeta" style="margin-top:1.2rem">
+  <div class="cabecera-form">
+    <h2>Agregar un tipo de residuo</h2>
+  </div>
+  <div class="fila-inline">
+    <div class="campo" style="flex:1 1 280px;margin:0"><label class="sr-only" for="nuevo-tipo">Agregar otro tipo de residuo</label><div class="campo-ico"><span data-ico="mas"></span><input type="text" id="nuevo-tipo" placeholder="Ej. Paneles solares"></div><div class="error-campo" aria-live="polite"></div></div>
+    <button class="btn sec" id="agregar" type="button">Agregar al catálogo</button>
+  </div>
+  <div class="fila-botones" style="margin-top:1.2rem"><button class="btn" id="guardar" type="button"><span data-ico="check"></span> Guardar cambios</button><button class="btn sec" id="cancelar" type="button">Cancelar</button></div>
+</section>
 
 </main></div>
 <footer id="pie"></footer>

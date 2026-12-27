@@ -14,21 +14,65 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<div class="caja-centro tarjeta">
-  <h1>Crear cuenta</h1>
-  <p class="suave">Escribe tus nombres y apellidos por separado. Se aceptan letras, acentos, la Ñ y espacios; números, símbolos y emojis se quitarán.</p>
-  <div id="msg" class="mensaje" role="alert" hidden></div>
-  <form id="form-registro" novalidate>
-    <div class="campo"><label for="nombres">Nombre(s)</label><input type="text" id="nombres" name="nombres" autocomplete="given-name" maxlength="80"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="apellido-paterno">Apellido paterno</label><input type="text" id="apellido-paterno" name="apellido_paterno" autocomplete="family-name" maxlength="80"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="apellido-materno">Apellido materno</label><input type="text" id="apellido-materno" name="apellido_materno" maxlength="80"><div class="error-campo" aria-live="polite"></div></div>
-    <input type="hidden" id="nombre-completo" name="nombre">
-    <div class="campo"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" maxlength="254"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="password">Contraseña</label><input type="password" id="password" name="password" autocomplete="new-password" minlength="12" maxlength="128"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="campo"><label for="confirmar">Confirmar contraseña</label><input type="password" id="confirmar" name="confirmar" autocomplete="new-password" minlength="12" maxlength="128"><div class="error-campo" aria-live="polite"></div></div>
-    <div class="fila-botones"><button class="btn" type="submit">Crear cuenta</button><button class="btn sec" type="reset">Limpiar</button></div>
-  </form>
-  <p class="centrado chico" style="margin-top:1rem">¿Ya tienes cuenta? <a href="Login.html">Inicia sesión</a></p>
+<div class="auth">
+  <section class="auth-marca" aria-label="ReciclaTech">
+    <a class="auth-marca-logo" href="Index.html"><img src="/recursos/imagenes/logo.png" alt="">eciclaTech</a>
+    <div>
+      <h2>Únete a la red de <em>reciclaje electrónico</em>.</h2>
+      <p>Crea tu cuenta para ayudar a que los centros de acopio de la Ciudad de México tengan información correcta y actualizada.</p>
+    </div>
+    <ul class="auth-beneficios">
+      <li><span class="tic" data-ico="check"></span> Reporta problemas en cualquier centro de acopio</li>
+      <li><span class="tic" data-ico="check"></span> Recibe la respuesta del administrador en tu panel</li>
+      <li><span class="tic" data-ico="check"></span> Consulta el directorio completo de centros verificados</li>
+    </ul>
+    <p class="auth-marca-pie">Proyecto escolar · Ciudad de México</p>
+  </section>
+  <section class="auth-form">
+    <a class="auth-volver" href="Index.html"><span data-ico="flecha" data-ico-clase="voltear"></span> Volver al inicio</a>
+    <h1>Crear cuenta</h1>
+    <p class="suave">Escribe tus nombres y apellidos por separado. Se aceptan letras, acentos, la Ñ y espacios; números, símbolos y emojis se quitarán.</p>
+    <div id="msg" class="mensaje" role="alert" hidden></div>
+    <form id="form-registro" novalidate>
+      <div class="campos-dos">
+        <div class="campo">
+          <label for="nombres">Nombre(s)</label>
+          <input type="text" id="nombres" name="nombres" autocomplete="given-name" maxlength="80" placeholder="Ian">
+          <div class="error-campo" aria-live="polite"></div>
+        </div>
+        <div class="campo">
+          <label for="apellido-paterno">Apellido paterno</label>
+          <input type="text" id="apellido-paterno" name="apellido_paterno" autocomplete="family-name" maxlength="80" placeholder="Solís">
+          <div class="error-campo" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="apellido-materno">Apellido materno</label>
+        <input type="text" id="apellido-materno" name="apellido_materno" maxlength="80" placeholder="Martínez">
+        <div class="error-campo" aria-live="polite"></div>
+      </div>
+      <input type="hidden" id="nombre-completo" name="nombre">
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <div class="campo-ico"><span data-ico="correo"></span><input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="tucorreo@ejemplo.com"></div>
+        <div class="error-campo" aria-live="polite"></div>
+      </div>
+      <div class="campos-dos">
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <div class="campo-password"><input type="password" id="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Mínimo 12 caracteres"><button class="ver-pass" type="button" aria-label="Mostrar contraseña" aria-pressed="false"><span data-ico="ojo"></span></button></div>
+          <div class="error-campo" aria-live="polite"></div>
+        </div>
+        <div class="campo">
+          <label for="confirmar">Confirmar contraseña</label>
+          <div class="campo-password"><input type="password" id="confirmar" name="confirmar" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Repítela"><button class="ver-pass" type="button" aria-label="Mostrar contraseña" aria-pressed="false"><span data-ico="ojo"></span></button></div>
+          <div class="error-campo" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="fila-botones"><button class="btn bloque" type="submit">Crear mi cuenta</button><button class="btn sec bloque" type="reset">Limpiar</button></div>
+    </form>
+    <p class="auth-pie">¿Ya tienes cuenta? <a href="Login.html">Inicia sesión</a></p>
+  </section>
 </div>
 
 </main>

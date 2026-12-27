@@ -14,14 +14,30 @@
 <header id="cabecera"></header>
 <div class="cuerpo-admin"><aside id="menu-admin"></aside><main class="contenido" id="principal">
 
-<h1>Gestionar reportes</h1>
-<form id="form-filtro" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;margin-bottom:1rem">
-  <div class="campo" style="margin:0"><label for="estado">Estado</label><select id="estado"><option value="">Todos</option><option>Nuevo</option><option>Alta</option><option>Devuelto</option></select></div>
-  <div class="campo" style="margin:0;flex:1 1 240px"><label for="q">Buscar reporte</label><input type="search" id="q" placeholder="Centro, usuario o motivo"></div>
-  <button class="btn" type="submit">Buscar</button>
-</form>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Reportes</p>
+    <h1>Gestionar reportes</h1>
+    <p class="suave">Revisa los reportes enviados por los usuarios. Puedes aprobarlos o devolverlos escribiendo una explicación que el usuario verá en su panel.</p>
+  </div>
+</div>
+
+<section class="tarjeta" style="margin-bottom:1.1rem">
+  <form id="form-filtro" class="filtros-reportes">
+    <div class="campo">
+      <label for="estado">Estado</label>
+      <select id="estado"><option value="">Todos</option><option>Nuevo</option><option>Alta</option><option>Devuelto</option></select>
+    </div>
+    <div class="campo" style="flex:1 1 260px;margin:0">
+      <label for="q">Buscar reporte</label>
+      <div class="campo-ico"><span data-ico="buscar"></span><input type="search" id="q" placeholder="Centro, usuario o motivo"></div>
+    </div>
+    <button class="btn" type="submit"><span data-ico="buscar"></span> Buscar</button>
+  </form>
+</section>
+
 <div class="tabla-wrap"><table><thead><tr><th>ID</th><th>Centro de acopio</th><th>Usuario</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<section id="detalle" class="tarjeta panel" style="margin-top:1rem" hidden></section>
+<section id="detalle" class="tarjeta panel" style="margin-top:1.2rem" hidden></section>
 
 </main></div>
 <footer id="pie"></footer>

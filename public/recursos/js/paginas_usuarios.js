@@ -16,17 +16,27 @@ Object.assign(window.Paginas, (() => {
       ? '<div class="tabla-wrap"><table><thead><tr><th>Centro de acopio</th><th>Motivo</th><th>Fecha</th><th>Estado</th><th>Respuesta del administrador</th></tr></thead><tbody>' +
         mis.slice().reverse().map((r) => '<tr><td>' + E(r.puntoNombre) + '</td><td>' + E(r.motivo) + '</td><td>' + API.fmtFecha(r.fecha) +
           '</td><td><span class="insignia ' + claseEstado(r.estado) + '">' + E(r.estado) + '</span></td><td>' +
-          (r.respuestaAdmin ? E(r.respuestaAdmin) : '—') + '</td></tr>').join('') + '</tbody></table></div>'
-      : '<div class="vacio">Aún no has hecho ningún reporte.</div>';
+          (r.respuestaAdmin ? E(r.respuestaAdmin) : '<span class="suave">Sin respuesta todavía</span>') + '</td></tr>').join('') + '</tbody></table></div>'
+      : '<div class="vacio"><h2>Sin reportes todavía</h2><p>Cuando envíes un reporte sobre un centro de acopio aparecerá aquí con su seguimiento.</p><a class="btn" href="Reporte.html">Generar mi primer reporte</a></div>';
   }
 
   //este es un filtro aca bn aca w que guarda tus parametros pues
-  function tarjetaPunto(p, extra) {
-    return '<article class="punto-card" data-id="' + p.id + '"><h3>' + E(p.nombre) + '</h3>' +
-      '<div class="suave chico">' + E(API.dirCompleta(p)) + '</div>' + (extra || '') +
-      '<div class="acciones-card"><span>' + App.chipsResiduos(p) + '</span>' +
-      '<a class="btn sec chico" href="Punto.html?id=' + p.id + '">Ver información</a></div></article>';
+  // tarjeta de punto reutilizable (definida en App.tarjetaPunto)
+  const tarjetaPunto = (p, extra) => App.tarjetaPunto(p, extra);
+
+  function distanciaKm(a, b) {
+    const rad = (n) => n * Math.PI / 180;
+    const dLat = rad(b.lat - a.lat); const dLng = rad(b.lng - a.lng);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
   }
+
+  const kmDesde = (origen, p) => {
+    if (p.lat == null || p.lng == null) return null;
+    const lat = Number(p.lat); const lng = Number(p.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    return distanciaKm(origen, { lat, lng });
+  };
 
   // Centros de acopio: mapa de fondo y listado flotante. El mapa muestra un
   // solo punto a la vez, el que se elige desde la lista.
@@ -36,9 +46,11 @@ Object.assign(window.Paginas, (() => {
 
     function tarjetaMapa(p) {
       return '<article class="punto-card punto-card-mapa" data-id="' + p.id + '">' +
-        '<div class="punto-card-cab"><h3>' + E(p.nombre) + '</h3><span class="insignia ok">Verificado</span></div>' +
-        '<div class="suave chico">' + E(API.dirCompleta(p)) + '</div>' +
-        '<div class="acciones-card"><span>' + App.chipsResiduos(p) + '</span>' +
+        '<div class="punto-card-top"><div class="punto-ico">' + App.icono('edificio') + '</div>' +
+        '<div class="punto-info"><div class="punto-card-cab"><h3>' + E(p.nombre) + '</h3><span class="insignia ok">Verificado</span></div>' +
+        '<p class="punto-dir">' + App.icono('pin') + '<span>' + E(API.dirCompleta(p)) + '</span></p></div></div>' +
+        '<div class="chips">' + App.chipsResiduos(p, 3) + '</div>' +
+        '<div class="acciones-card"><span class="suave chico">' + E(p.alcaldia) + '</span>' +
         '<a class="btn sec chico" href="Punto.html?id=' + p.id + '">Ver ficha</a></div></article>';
     }
 
@@ -86,20 +98,35 @@ Object.assign(window.Paginas, (() => {
   // Los criterios se leen de la URL para mantener el estado al navegar entre pantallas.
   function Buscar() {
     const tipos = (App.parametro('tipos') || '').split(',').filter(Boolean).map(Number);
-    $('q').value = App.parametro('q') || '';
+    const qInput = $('q');
+    qInput.value = App.parametro('q') || '';
     const cont = $('resultados');
-    const estado = document.createElement('p');
-    estado.className = 'suave';
-    estado.setAttribute('role', 'status');
-    cont.before(estado);
+    const botonUbicacion = $('btn-cercania');
+    let estado = $('estado-busqueda');
+    if (!estado) {
+      estado = document.createElement('p');
+      estado.className = 'suave chico';
+      estado.setAttribute('role', 'status');
+      cont.before(estado);
+    }
     let ubicacion = null;
     let buscandoUbicacion = false;
 
-    function distanciaKm(a, b) {
-      const rad = (n) => n * Math.PI / 180;
-      const dLat = rad(b.lat - a.lat); const dLng = rad(b.lng - a.lng);
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-      return 6371 * 2 * Math.asin(Math.sqrt(h));
+    // Los resultados se muestran siempre; la ubicación solo cambia el orden.
+    function pintar() {
+      let pts = API.buscar({ q: qInput.value, tipos })
+        .map((p) => ({ p, km: ubicacion ? kmDesde(ubicacion, p) : null }));
+      if (ubicacion) {
+        pts.sort((a, b) => (a.km == null ? 1 : b.km == null ? -1 : a.km - b.km));
+      }
+      $('cuenta').textContent = pts.length === 1 ? '1 centro encontrado' : pts.length + ' centros encontrados';
+      estado.textContent = ubicacion
+        ? (pts.some((x) => x.km != null) ? 'Ordenados del más cercano al más lejano según tu ubicación.' : 'Ningún resultado tiene coordenadas para calcular la distancia.')
+        : '';
+      cont.innerHTML = pts.length
+        ? pts.map((x) => tarjetaPunto(x.p, x.km != null ? '<span class="insignia ok">A ' + x.km.toFixed(1) + ' km</span>' : '')).join('')
+        : '<div class="vacio"><h2>Sin resultados</h2><p>No encontramos centros de acopio con esos criterios. Prueba con otra palabra o quita algún filtro.</p>' +
+          (tipos.length ? '<a class="btn sec" href="Buscar.html?q=' + encodeURIComponent(qInput.value) + '">Quitar filtros</a>' : '') + '</div>';
     }
 
     function localizar() {
@@ -108,53 +135,49 @@ Object.assign(window.Paginas, (() => {
         return;
       }
       buscandoUbicacion = true;
-      estado.textContent = 'Buscando el centro más cercano a tu ubicación…';
-      $('cuenta').textContent = 'Buscando…';
+      if (botonUbicacion) botonUbicacion.disabled = true;
+      estado.textContent = 'Buscando tu ubicación…';
       navigator.geolocation.getCurrentPosition((pos) => {
         ubicacion = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         buscandoUbicacion = false;
+        if (botonUbicacion) {
+          botonUbicacion.disabled = false;
+          botonUbicacion.classList.add('activo');
+          botonUbicacion.innerHTML = App.icono('check') + ' Ordenado por cercanía';
+        }
         pintar();
-      }, () => {
+      }, (error) => {
         buscandoUbicacion = false;
-        estado.textContent = 'No pudimos obtener tu ubicación. Actívala para mostrar el centro más cercano.';
-        $('cuenta').textContent = 'Ubicación necesaria';
-        cont.innerHTML = '<button class="btn sec" id="btn-ubicacion" type="button">Volver a intentar</button>';
-        document.getElementById('btn-ubicacion').addEventListener('click', localizar);
+        if (botonUbicacion) botonUbicacion.disabled = false;
+        estado.textContent = error && error.code === 1
+          ? 'No diste permiso de ubicación. Actívalo en tu navegador para ordenar los resultados por cercanía.'
+          : 'No pudimos obtener tu ubicación. Los resultados siguen disponibles.';
       }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
     }
 
-    function pintar() {
-      if (buscandoUbicacion || !ubicacion) return;
-      const pts = API.buscar({ q: $('q').value, tipos })
-        .filter((p) => Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)) && p.lat != null && p.lng != null)
-        .map((p) => ({ p, km: distanciaKm(ubicacion, { lat: Number(p.lat), lng: Number(p.lng) }) }))
-        .sort((a, b) => a.km - b.km);
-      const cercano = pts[0];
-      $('cuenta').textContent = cercano ? 'Centro más cercano · ' + cercano.km.toFixed(1) + ' km' : 'Sin resultados';
-      estado.textContent = cercano ? 'Mostrando solo el punto más cercano a tu ubicación.' : '';
-      cont.innerHTML = cercano ? tarjetaPunto(cercano.p)
-        : '<div class="vacio">No encontramos puntos con esos puntos. Prueba con menos filtros.</div>';
-    }
     const activos = $('filtros-activos');
-    if (tipos.length) {
-      activos.innerHTML = '<span class="suave chico">Filtrando por: </span>' +
-        tipos.map((t) => '<span class="chip">' + E(API.nombreResiduo(t)) + '</span>').join('') +
-        ' <a class="chico" href="Buscar.html?q=' + encodeURIComponent($('q').value) + '">Quitar filtros</a>';
+    if (activos) {
+      activos.innerHTML = tipos.length
+        ? '<span class="suave chico">Filtrando por: </span>' +
+          tipos.map((t) => '<span class="chip">' + E(API.nombreResiduo(t)) + '</span>').join('') +
+          ' <a class="chico" href="Buscar.html?q=' + encodeURIComponent(qInput.value) + '">Quitar filtros</a>'
+        : '';
     }
     $('form-buscar').addEventListener('submit', (e) => {
       e.preventDefault();
-      const p = new URLSearchParams(); if ($('q').value.trim()) p.set('q', $('q').value.trim());
+      const p = new URLSearchParams(); if (qInput.value.trim()) p.set('q', qInput.value.trim());
       if (tipos.length) p.set('tipos', tipos.join(','));
       history.replaceState(null, '', 'Buscar.html' + (p.toString() ? '?' + p : '')); pintar();
     });
     $('btn-filtro').addEventListener('click', () => {
       const p = new URLSearchParams();
-      const q = $('q').value.trim();
+      const q = qInput.value.trim();
       if (q) p.set('q', q);
       if (tipos.length) p.set('tipos', tipos.join(','));
       location.href = 'Filtro.html' + (p.toString() ? '?' + p : '');
     });
-    localizar();
+    if (botonUbicacion) botonUbicacion.addEventListener('click', localizar);
+    pintar();
   }
 
   // espera adivina esto es pa los residuos
@@ -167,9 +190,12 @@ Object.assign(window.Paginas, (() => {
       (sel.includes(r.id) ? ' checked' : '') + '> ' + E(r.nombre) + '</label>').join('');
     const marcados = () => Array.from(caja.querySelectorAll('input:checked')).map((i) => Number(i.value));
     function vista() {
-      const pts = API.buscar({ q, tipos: marcados() });
-      $('cuenta').textContent = pts.length + ' centro(s) con el filtro';
-      $('vista').innerHTML = pts.slice(0, 4).map((p) => tarjetaPunto(p)).join('') || '<div class="vacio">Ningún punto recibe alguno de los tipos elegidos.</div>';
+      const m = marcados();
+      const pts = API.buscar({ q, tipos: m });
+      if ($('contador-tipos')) $('contador-tipos').textContent = m.length + (m.length === 1 ? ' seleccionado' : ' seleccionados');
+      $('cuenta').textContent = pts.length ? pts.length + ' centro(s) con el filtro' : 'Resultados con el filtro';
+      $('vista').innerHTML = pts.slice(0, 4).map((p) => tarjetaPunto(p)).join('') ||
+        '<div class="vacio"><h2>Sin coincidencias</h2><p>Ningún punto recibe alguno de los tipos elegidos. Prueba marcando menos opciones.</p></div>';
     }
     caja.addEventListener('change', vista);
     $('aplicar').addEventListener('click', () => {
@@ -194,7 +220,7 @@ Object.assign(window.Paginas, (() => {
     document.title = p.nombre + ' · ReciclaTech';
     $('p-nombre').textContent = p.nombre;
     $('p-ficha').innerHTML = App.badgeFicha(p);
-    $('p-direccion').textContent = API.dirCompleta(p);
+    $('p-direccion').innerHTML = App.icono('pin') + '<span>' + E(API.dirCompleta(p)) + '</span>';
     $('p-residuos').innerHTML = App.chipsResiduos(p);
     $('p-horarios').innerHTML = App.tablaHorario(p);
     $('p-mapa').src = App.urlMapa(p);
@@ -209,8 +235,11 @@ Object.assign(window.Paginas, (() => {
     sel.innerHTML = App.opcionesPuntos(API.verificados(), App.parametro('id'));
     function pintar() {
       const p = API.punto(sel.value);
-      if (!sel.value || !p) { cont.innerHTML = '<div class="vacio">Elige un centro de acopio para ver sus horarios.</div>'; return; }
-      cont.innerHTML = App.tablaHorario(p) + '<p class="suave chico" style="margin-top:.6rem">' + E(API.dirCompleta(p)) + '</p>';
+      if (!sel.value || !p) { cont.innerHTML = '<div class="vacio"><h2>Elige un centro de acopio</h2><p>Selecciona un punto de la lista para ver sus horarios de atención.</p></div>'; return; }
+      cont.innerHTML = '<div class="tarjeta">' +
+        '<div class="cabecera-form"><h2>' + E(p.nombre) + '</h2>' + App.badgeFicha(p) + '</div>' +
+        '<p class="suave chico" style="margin-bottom:1rem">' + E(API.dirCompleta(p)) + '</p>' +
+        App.tablaHorario(p) + '</div>';
     }
     sel.addEventListener('change', pintar);
     $('consultar').addEventListener('click', pintar);
@@ -227,7 +256,7 @@ Object.assign(window.Paginas, (() => {
       if (!Validaciones.reporte(f)) return;
       App.ejecutar(async () => {
         await API.crearReporte({ puntoId: f.punto.value, motivo: f.motivo.value, descripcion: f.descripcion.value });
-        f.reset(); App.aviso('Reporte enviado. Un administrador lo revisará.', 'ok');
+        f.reset(); App.limpiarMarcas(f); App.aviso('Reporte enviado. Un administrador lo revisará.', 'ok');
       });
     });
     f.addEventListener('reset', () => App.limpiarMarcas(f));

@@ -14,14 +14,35 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<h1>Filtrar por tipo de dispositivo</h1>
-<div class="dos-col igual">
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Filtro</p>
+    <h1>Filtrar por tipo de dispositivo</h1>
+    <p class="suave">Marca los residuos que quieres entregar y te mostramos los centros de acopio que al menos reciben uno de ellos.</p>
+  </div>
+</div>
+
+<div class="dos-col">
   <section class="tarjeta">
-    <h2>Selecciona los residuos que quieres entregar</h2>
+    <div class="cabecera-form">
+      <h2>¿Qué quieres entregar?</h2>
+      <span class="contador-pasos" id="contador-tipos">0 seleccionados</span>
+    </div>
     <div id="tipos" class="rejilla c2"></div>
-    <div class="fila-botones" style="margin-top:1rem"><button class="btn" id="aplicar" type="button">Aplicar filtro</button><button class="btn sec" id="limpiar" type="button">Limpiar</button></div>
+    <div class="fila-botones" style="margin-top:1.25rem">
+      <button class="btn" id="aplicar" type="button"><span data-ico="filtro"></span> Aplicar filtro</button>
+      <button class="btn sec" id="limpiar" type="button">Limpiar</button>
+    </div>
   </section>
-  <section><h2 id="cuenta">Resultados con el filtro</h2><div id="vista" class="lista-puntos"></div></section>
+  <section>
+    <div class="resultados-cab resultados-cab-lateral">
+      <div>
+        <h2 id="cuenta">Resultados con el filtro</h2>
+        <p class="suave chico">Vista previa de los primeros centros que coinciden.</p>
+      </div>
+    </div>
+    <div id="vista" class="lista-puntos"></div>
+  </section>
 </div>
 
 </main>

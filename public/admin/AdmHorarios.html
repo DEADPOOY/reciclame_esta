@@ -14,11 +14,20 @@
 <header id="cabecera"></header>
 <div class="cuerpo-admin"><aside id="menu-admin"></aside><main class="contenido" id="principal">
 
-<h1>Gestionar horarios</h1>
-<div class="campo" style="max-width:480px"><label for="punto">Punto de recepción</label><select id="punto"></select><div class="error-campo" aria-live="polite"></div></div>
-<div class="tabla-wrap"><table class="tabla-horario"><thead><tr><th>Día</th><th>Apertura</th><th>Cierre</th><th>Cerrado</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<div class="fila-botones" style="margin-top:1rem"><button class="btn" id="guardar" type="button">Guardar cambios</button><button class="btn sec" id="cancelar" type="button">Cancelar</button></div>
-<p class="suave chico" style="margin-top:.8rem">Modificar horarios registra el cambio en el historial.</p>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Horarios</p>
+    <h1>Gestionar horarios</h1>
+    <p class="suave">Elige un punto de recepción y ajusta su horario de atención semanal. Recuerda que la hora de cierre debe ser posterior a la de apertura.</p>
+  </div>
+</div>
+
+<section class="tarjeta">
+  <div class="campo" style="max-width:520px"><label for="punto">Punto de recepción</label><div class="campo-ico"><span data-ico="edificio"></span><select id="punto"></select></div><div class="error-campo" aria-live="polite"></div></div>
+  <div class="tabla-wrap"><table class="tabla-horario"><thead><tr><th>Día</th><th>Apertura</th><th>Cierre</th><th>Cerrado</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="fila-botones" style="margin-top:1.1rem"><button class="btn" id="guardar" type="button"><span data-ico="check"></span> Guardar cambios</button><button class="btn sec" id="cancelar" type="button">Cancelar</button></div>
+  <p class="suave chico" style="margin-top:.8rem">Modificar horarios registra el cambio en el historial.</p>
+</section>
 
 </main></div>
 <footer id="pie"></footer>

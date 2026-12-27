@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inicio · ReciclaTech</title>
+<meta name="description" content="Localiza centros de acopio de residuos electrónicos en la Ciudad de México: filtra por tipo de dispositivo y consulta horarios y ubicación.">
 <link rel="icon" type="image/png" href="/recursos/imagenes/favicon.png">
 <script src="/recursos/js/tema.js"></script>
 <link rel="stylesheet" href="/recursos/css/estilos.css">
@@ -14,35 +15,151 @@
 <header id="cabecera"></header>
 <main class="contenido" id="principal">
 
-<section class="hero">
-  <h1>Encuentra dónde entregar tus residuos tecnológicos</h1>
-  <p class="suave">Localiza centros de acopio en la Ciudad de México, filtra por tipo de dispositivo y consulta sus horarios y ubicación. Hay <strong id="num-puntos">0</strong> centros verificados.</p>
-  <form id="form-inicio" role="search">
-    <label class="sr-only" for="q-inicio">Buscar por alcaldía, colonia o nombre</label>
-    <input type="search" id="q-inicio" placeholder="Busca por alcaldía, colonia o nombre del centro">
-    <button class="btn" type="submit">Buscar puntos</button>
-    <a class="btn sec" href="../usuarios/Filtro.html">Filtros</a>
-  </form>
+<section class="hero-inicio" aria-labelledby="hero-titulo">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-badge"><span class="pulso" aria-hidden="true"></span> Reciclaje electrónico en la CDMX</span>
+      <h1 id="hero-titulo">Dale una segunda vida a tu <span class="resaltado">tecnología</span></h1>
+      <p class="hero-texto">Encuentra centros de acopio de residuos electrónicos en la Ciudad de México, filtra por tipo de dispositivo y consulta horarios y ubicación antes de salir de casa.</p>
+      <form id="form-inicio" class="hero-buscador" role="search">
+        <span class="buscador-ico" data-ico="buscar"></span>
+        <label class="sr-only" for="q-inicio">Buscar por alcaldía, colonia o nombre</label>
+        <input type="search" id="q-inicio" placeholder="Alcaldía, colonia o centro">
+        <button class="btn" type="submit">Buscar</button>
+        <a class="btn sec" href="../usuarios/Filtro.html" title="Filtrar por tipo de dispositivo"><span data-ico="filtro"></span> Filtros</a>
+      </form>
+      <div class="chips-rapidos" id="chips-rapidos" aria-label="Tipos de residuo frecuentes"></div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="num-puntos">0</strong><span>centros verificados</span></div>
+        <div class="hero-stat"><strong id="num-alcaldias">16</strong><span>alcaldías con cobertura</span></div>
+        <div class="hero-stat"><strong id="num-residuos">8</strong><span>tipos de residuos</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mapa-ilus">
+        <svg class="mapa-fondo-svg" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="mapa-carretera" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b9ef6f" stop-opacity=".7"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity=".3"/>
+            </linearGradient>
+            <pattern id="mapa-cuadricula" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+              <path d="M44 0H0V44" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1.2"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="480" fill="url(#mapa-cuadricula)"/>
+          <path d="M-20 70 C 90 30, 170 80, 250 60 S 420 20, 520 70 L 620 45 L 620 -20 L -20 -20 Z" fill="rgba(6,40,26,.35)"/>
+          <path d="M330 300 C 380 250, 480 250, 560 280 S 640 340, 620 440 L 640 500 L 300 500 C 280 420, 290 350, 330 300 Z" fill="rgba(185,239,111,.14)"/>
+          <ellipse cx="130" cy="360" rx="110" ry="70" fill="rgba(6,40,26,.28)"/>
+          <path d="M60 140 C 120 110, 190 130, 220 180 S 200 270, 130 280 S 40 230, 60 140 Z" fill="rgba(185,239,111,.10)"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M-30 420 C 120 330, 190 250, 300 210 S 520 130, 640 40" stroke="rgba(255,255,255,.22)" stroke-width="16"/>
+            <path d="M-30 420 C 120 330, 190 250, 300 210 S 520 130, 640 40" stroke="url(#mapa-carretera)" stroke-width="2.5" stroke-dasharray="10 12"/>
+            <path d="M80 -20 C 150 120, 250 190, 330 260 S 430 400, 470 520" stroke="rgba(255,255,255,.16)" stroke-width="12"/>
+            <path d="M80 -20 C 150 120, 250 190, 330 260 S 430 400, 470 520" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="6 10"/>
+            <path d="M-20 170 C 140 190, 260 320, 360 440 S 470 500, 560 520" stroke="rgba(255,255,255,.12)" stroke-width="8"/>
+            <path d="M620 210 C 480 190, 380 130, 250 90 S 60 90, -20 60" stroke="rgba(255,255,255,.12)" stroke-width="8"/>
+            <path d="M430 520 C 420 380, 470 280, 600 220" stroke="rgba(255,255,255,.10)" stroke-width="6"/>
+          </g>
+          <g fill="none" stroke="rgba(255,255,255,.09)" stroke-width="2">
+            <path d="M0 110 L600 70"/><path d="M0 250 L600 190"/><path d="M0 330 L600 300"/>
+            <path d="M140 0 L200 480"/><path d="M280 0 L330 480"/><path d="M470 0 L500 480"/>
+          </g>
+          <g fill="rgba(255,255,255,.07)">
+            <rect x="70" y="200" width="42" height="28" rx="6" transform="rotate(-12 70 200)"/>
+            <rect x="190" y="300" width="54" height="34" rx="8" transform="rotate(-12 190 300)"/>
+            <rect x="390" y="90" width="46" height="30" rx="6" transform="rotate(-12 390 90)"/>
+            <rect x="500" y="330" width="58" height="36" rx="8" transform="rotate(-12 500 330)"/>
+            <rect x="360" y="180" width="40" height="26" rx="6" transform="rotate(-12 360 180)"/>
+          </g>
+        </svg>
+        <span class="pin pin-a"></span>
+        <span class="pin pin-b"></span>
+        <span class="pin pin-c"></span>
+        <span class="pin pin-d"></span>
+        <div class="flotante flotante-arriba">
+          <div class="flotante-ico"><span data-ico="pin"></span></div>
+          <div><strong>Red de acopio CDMX</strong><small>Centros verificados en 16 alcaldías</small></div>
+        </div>
+        <div class="flotante-pill"><span class="punto-verde"></span> Datos actualizados</div>
+        <div class="flotante flotante-abajo">
+          <div class="flotante-fila">
+            <div class="avatar-mini">RT</div>
+            <div><strong>Ficha verificada</strong><small>Resolución oficial revisada</small></div>
+            <span class="insignia ok">Al día</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="tarjeta cerca" aria-labelledby="cerca-titulo">
   <div class="cerca-cabecera">
     <div>
-      <h2 id="cerca-titulo">Punto más cercano a tu ubicación</h2>
-      <p class="suave chico">Comparte tu ubicación y te mostramos el centro de acopio verificado más cercano.</p>
+      <div class="cerca-icono" aria-hidden="true"><span data-ico="pin"></span></div>
+      <div>
+        <h2 id="cerca-titulo">Punto más cercano a tu ubicación</h2>
+        <p class="suave chico">Comparte tu ubicación y te mostramos el centro de acopio verificado más cercano.</p>
+      </div>
     </div>
-    <button class="btn" type="button" id="btn-mi-ubicacion">Usar mi ubicación</button>
+    <button class="btn" type="button" id="btn-mi-ubicacion"><span data-ico="pin"></span> Usar mi ubicación</button>
   </div>
   <div id="cerca-estado" class="mensaje info" role="status" hidden></div>
   <div id="cerca-resultado"></div>
 </section>
 
-<section class="rejilla c3" aria-label="Qué puedes hacer">
-  <a class="tarjeta tarjeta-enlace" href="../usuarios/Buscar.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-p.png" alt=""></div><h2>Busca puntos</h2><p class="suave">Encuentra los centros de acopio registrados en ReciclaTech.</p><span class="mas">Ver más ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="../usuarios/Filtro.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-f.png" alt=""></div><h2>Filtra por dispositivo</h2><p class="suave">Elige el tipo de residuo tecnológico que quieres entregar.</p><span class="mas">Ver más ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="../usuarios/Horarios.html"><div class="icono icono-logo" aria-hidden="true"><img src="/recursos/imagenes/logo-h.png" alt=""></div><h2>Horarios y ubicación</h2><p class="suave">Consulta cuándo atiende y cómo llegar a cada punto.</p><span class="mas">Ver más ›</span></a>
+<section class="seccion" aria-labelledby="como-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Cómo funciona</p>
+      <h2 id="como-titulo">Encuentra tu punto en tres pasos</h2>
+      <p class="suave">Sin registros complicados: busca, revisa y lleva tus dispositivos al centro más conveniente.</p>
+    </div>
+  </div>
+  <div class="como-grid">
+    <article class="como-item"><span class="como-num">01</span><h3>Busca por colonia o alcaldía</h3><p>Escribe el nombre del centro, tu colonia o tu alcaldía y revisa los resultados al instante.</p></article>
+    <article class="como-item"><span class="como-num">02</span><h3>Filtra por tipo de dispositivo</h3><p>Elige qué quieres entregar —celulares, laptops, baterías, pantallas— y evita viajes en vano.</p></article>
+    <article class="como-item"><span class="como-num">03</span><h3>Consulta horarios y cómo llegar</h3><p>Revisa el horario de hoy, abre la ubicación en el mapa y lleva tus residuos al punto.</p></article>
+  </div>
 </section>
-<p class="suave chico centrado" style="margin-top:1.5rem">Para generar reportes sobre un centro necesitas una cuenta. <a href="Registro.html">Regístrate</a> o <a href="Login.html">inicia sesión</a>.</p>
+
+<section class="seccion" aria-labelledby="explora-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Explora la plataforma</p>
+      <h2 id="explora-titulo">Todo lo que puedes hacer</h2>
+    </div>
+  </div>
+  <div class="rejilla c3">
+    <a class="tarjeta tarjeta-enlace" href="../usuarios/Buscar.html"><div class="icono" aria-hidden="true"><span data-ico="buscar"></span></div><h2>Busca puntos</h2><p class="suave chico">Encuentra los centros de acopio registrados en ReciclaTech por nombre, colonia o alcaldía.</p><span class="mas">Buscar ahora</span></a>
+    <a class="tarjeta tarjeta-enlace" href="../usuarios/Filtro.html"><div class="icono" aria-hidden="true"><span data-ico="filtro"></span></div><h2>Filtra por dispositivo</h2><p class="suave chico">Elige el tipo de residuo tecnológico que quieres entregar y mira solo los centros que lo reciben.</p><span class="mas">Filtrar residuos</span></a>
+    <a class="tarjeta tarjeta-enlace" href="../usuarios/Horarios.html"><div class="icono" aria-hidden="true"><span data-ico="reloj"></span></div><h2>Horarios y ubicación</h2><p class="suave chico">Consulta cuándo atiende cada punto, si hoy abre y cómo llegar desde tu ubicación.</p><span class="mas">Ver horarios</span></a>
+  </div>
+</section>
+
+<section class="seccion" aria-labelledby="destacados-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Directorio</p>
+      <h2 id="destacados-titulo">Centros de acopio destacados</h2>
+      <p class="suave">Una muestra de los centros verificados que ya puedes consultar.</p>
+    </div>
+    <a class="enlace-ver" href="../usuarios/Consulta.html">Ver todos los centros</a>
+  </div>
+  <div id="destacados" class="lista-puntos"><div class="vacio">Cargando centros de acopio…</div></div>
+</section>
+
+<section class="banner-cuenta" id="banner-cuenta" aria-labelledby="banner-titulo">
+  <div>
+    <h2 id="banner-titulo">Ayúdanos a mantener la red al día</h2>
+    <p>Crea tu cuenta para reportar horarios incorrectos, centros cerrados o información desactualizada. Un administrador revisa cada reporte.</p>
+  </div>
+  <div class="fila-botones">
+    <a class="btn sec" href="Registro.html">Crear cuenta gratis</a>
+    <a class="btn transparente" href="Login.html">Ya tengo cuenta</a>
+  </div>
+</section>
 
 </main>
 <footer id="pie"></footer>

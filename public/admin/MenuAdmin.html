@@ -14,22 +14,49 @@
 <header id="cabecera"></header>
 <div class="cuerpo-admin"><aside id="menu-admin"></aside><main class="contenido" id="principal">
 
-<h1>Panel de administración</h1>
-<p class="suave">Mantén actualizada la información de los centros de acopio.</p>
-<section class="rejilla c3" aria-label="Resumen">
-  <div class="tarjeta panel"><div class="suave chico">Puntos registrados</div><div class="dato" id="s-puntos">0</div></div>
-  <div class="tarjeta panel"><div class="suave chico">Fichas por verificar</div><div class="dato" id="s-fichas">0</div></div>
-  <div class="tarjeta panel"><div class="suave chico">Reportes pendientes</div><div class="dato" id="s-reportes">0</div></div>
+<div class="pagina-cabecera">
+  <div>
+    <p class="eyebrow">Administración</p>
+    <h1>Panel de administración</h1>
+    <p class="suave">Mantén actualizada la información de los centros de acopio: puntos, fichas, residuos, horarios, ubicación y reportes.</p>
+  </div>
+  <div class="fila-botones"><a class="btn" href="AdmPuntoNuevo.html"><span data-ico="mas"></span> Nuevo punto</a></div>
+</div>
+
+<section class="rejilla c4" aria-label="Resumen">
+  <div class="tarjeta stat-card verde"><div class="icono" aria-hidden="true"><span data-ico="edificio"></span></div><div class="stat-etiqueta">Puntos registrados</div><div class="dato" id="s-puntos">0</div><div class="stat-pie">Centros en el directorio</div></div>
+  <div class="tarjeta stat-card ambar"><div class="icono" aria-hidden="true"><span data-ico="escudo"></span></div><div class="stat-etiqueta">Fichas por verificar</div><div class="dato" id="s-fichas">0</div><div class="stat-pie">Pendientes de resolución oficial</div></div>
+  <div class="tarjeta stat-card azul"><div class="icono" aria-hidden="true"><span data-ico="bandera"></span></div><div class="stat-etiqueta">Reportes pendientes</div><div class="dato" id="s-reportes">0</div><div class="stat-pie">Esperando revisión</div></div>
+  <div class="tarjeta stat-card morado"><div class="icono" aria-hidden="true"><span data-ico="capas"></span></div><div class="stat-etiqueta">Tipos de residuo</div><div class="dato" id="s-residuos">0</div><div class="stat-pie">Categorías disponibles</div></div>
 </section>
-<section class="rejilla c3" style="margin-top:1rem" aria-label="Secciones">
-  <a class="tarjeta tarjeta-enlace" href="AdmPuntos.html"><h2>Puntos de recepción</h2><span class="mas">Administrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="AdmResiduos.html"><h2>Tipos de residuos</h2><span class="mas">Administrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="AdmHorarios.html"><h2>Horarios</h2><span class="mas">Administrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="AdmUbicacion.html"><h2>Ubicación</h2><span class="mas">Administrar ›</span></a>
-  <a class="tarjeta tarjeta-enlace" href="AdmReportes.html"><h2>Reportes</h2><span class="mas">Administrar ›</span></a>
+
+<section class="seccion" style="margin-top:1.8rem" aria-labelledby="secciones-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Accesos rápidos</p>
+      <h2 id="secciones-titulo">¿Qué quieres administrar?</h2>
+    </div>
+  </div>
+  <div class="rejilla c3">
+    <a class="tarjeta tarjeta-enlace" href="AdmPuntos.html"><div class="icono" aria-hidden="true"><span data-ico="edificio"></span></div><h2>Puntos de recepción</h2><p class="suave chico">Da de alta centros nuevos, edita sus datos o elimina los que ya no operan.</p><span class="mas">Administrar</span></a>
+    <a class="tarjeta tarjeta-enlace" href="Ficha.html"><div class="icono" aria-hidden="true"><span data-ico="escudo"></span></div><h2>Ficha del punto</h2><p class="suave chico">Verifica o retira la ficha de resolución oficial de cada centro de acopio.</p><span class="mas">Administrar</span></a>
+    <a class="tarjeta tarjeta-enlace" href="AdmResiduos.html"><div class="icono" aria-hidden="true"><span data-ico="capas"></span></div><h2>Tipos de residuos</h2><p class="suave chico">Define qué dispositivos recibe cada punto y agrega nuevas categorías.</p><span class="mas">Administrar</span></a>
+    <a class="tarjeta tarjeta-enlace" href="AdmHorarios.html"><div class="icono" aria-hidden="true"><span data-ico="reloj"></span></div><h2>Horarios</h2><p class="suave chico">Ajusta la apertura, el cierre y los días cerrados de cada centro.</p><span class="mas">Administrar</span></a>
+    <a class="tarjeta tarjeta-enlace" href="AdmUbicacion.html"><div class="icono" aria-hidden="true"><span data-ico="mapa"></span></div><h2>Ubicación</h2><p class="suave chico">Actualiza dirección, alcaldía, código postal y coordenadas del centro.</p><span class="mas">Administrar</span></a>
+    <a class="tarjeta tarjeta-enlace" href="AdmReportes.html"><div class="icono" aria-hidden="true"><span data-ico="bandera"></span></div><h2>Reportes</h2><p class="suave chico">Revisa los reportes de los usuarios y responde si se aprueban o se devuelven.</p><span class="mas">Administrar</span></a>
+  </div>
 </section>
-<h2 style="margin-top:2rem">Últimas modificaciones (trazabilidad)</h2>
-<div id="bitacora"></div>
+
+<section class="seccion" aria-labelledby="bitacora-titulo">
+  <div class="seccion-cabecera">
+    <div>
+      <p class="eyebrow">Trazabilidad</p>
+      <h2 id="bitacora-titulo">Últimas modificaciones</h2>
+      <p class="suave">Registro de los cambios más recientes realizados por el equipo administrador.</p>
+    </div>
+  </div>
+  <div id="bitacora"></div>
+</section>
 
 </main></div>
 <footer id="pie"></footer>
