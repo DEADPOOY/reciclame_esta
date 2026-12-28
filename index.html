@@ -196,16 +196,7 @@ strong{font-weight:700}
 .seg-item strong{display:block;color:var(--texto);font-size:.87rem}
 
 /* empezar */
-.empezar{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:stretch}
-.terminal{border-radius:var(--radio-lg);background:#081a12;border:1px solid rgba(255,255,255,.08);overflow:hidden;box-shadow:var(--sombra-media);display:flex;flex-direction:column}
-.terminal-barra{display:flex;align-items:center;gap:.45rem;padding:.7rem .95rem;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);color:#9cc7b0;font-size:.76rem;font-weight:600}
-.terminal-barra i{width:9px;height:9px;border-radius:50%;background:#f26d5f}
-.terminal-barra i:nth-child(2){background:#f4b740}
-.terminal-barra i:nth-child(3){background:#39c26f}
-.terminal-barra span{margin-left:.5rem}
-.terminal pre{margin:0;padding:1.15rem 1.2rem;overflow-x:auto;color:#d9f2e3;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.75;flex:1}
-.terminal pre .c{color:#6f9a83}
-.terminal pre .v{color:#b9ef6f}
+.empezar{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start}
 .pasos{display:grid;gap:.8rem}
 .paso{display:flex;gap:.85rem;padding:1rem 1.1rem;border-radius:16px;border:1px solid var(--borde);background:var(--superficie);box-shadow:var(--sombra)}
 .paso b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--primario-suave);border:1px solid var(--primario-borde);color:var(--enlace);font-family:var(--fuente-titulo);flex:none;font-size:.86rem}
@@ -545,35 +536,18 @@ strong{font-weight:700}
 <section class="seccion" id="empezar">
   <div class="wrap">
     <div class="cab">
-      <p class="eyebrow">Código abierto</p>
-      <h2>Cómo ejecutarlo en tu computadora</h2>
-      <p>El repositorio incluye el esquema de base de datos, los datos de ejemplo y el archivo <code>.env.example</code> con las variables necesarias.</p>
+      <p class="eyebrow">Proyecto en marcha</p>
+      <h2>ReciclaTech ya está disponible</h2>
+      <p>Explora la plataforma publicada o consulta el repositorio para conocer su código, documentación y arquitectura.</p>
     </div>
     <div class="empezar">
-      <div class="terminal" aria-label="Comandos para ejecutar el proyecto">
-        <div class="terminal-barra"><i></i><i></i><i></i><span>terminal</span></div>
-<pre><span class="c"># 1. Clonar el repositorio</span>
-git clone https://github.com/DEADPOOY/reciclame_esta.git
-cd reciclame_esta
-
-<span class="c"># 2. Instalar dependencias (Node.js 18+)</span>
-npm install
-
-<span class="c"># 3. Configurar variables de entorno</span>
-cp .env.example .env
-<span class="c"># edita DATABASE_URL con tu conexión de Supabase</span>
-
-<span class="c"># 4. Levantar el sitio web</span>
-npm start        <span class="c"># http://localhost:3000</span>
-
-<span class="c"># 5. (Opcional) servicio gRPC</span>
-npm run grpc     <span class="c"># puerto 50051</span></pre>
-      </div>
       <div class="pasos">
-        <div class="paso"><b>1</b><div><strong>Necesitas Node.js 18 o superior</strong><p>El proyecto usa Express 4, pg, argon2, helmet y gRPC para JavaScript.</p></div></div>
-        <div class="paso"><b>2</b><div><strong>Base de datos en Supabase</strong><p>Aplica <code>supabase/supabase_schema.sql</code> y carga los centros de ejemplo de <code>supabase/puntos_reales.sql</code>.</p></div></div>
-        <div class="paso"><b>3</b><div><strong>Listo para desplegar</strong><p>El sitio está pensado para Vercel (<code>vercel.json</code>) y esta página se publica con GitHub Pages.</p></div></div>
-        <div class="paso"><b>4</b><div><strong>Explora el código</strong><p>Frontend en <code>public/</code>, servidor en <code>servidor/</code>, contrato gRPC en <code>grpc/</code> y scripts de migración en <code>local/</code>.</p></div></div>
+        <div class="paso"><b>↗</b><div><strong>Usa la plataforma</strong><p>Consulta centros de acopio, filtra por tipo de residuo y reporta incidencias desde el sitio publicado.</p></div></div>
+        <div class="paso"><b>⌘</b><div><strong>Explora el proyecto</strong><p>Revisa el código fuente, la documentación y la arquitectura en el repositorio de GitHub.</p></div></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn" href="https://reciclameesta.vercel.app" target="_blank" rel="noopener">Abrir ReciclaTech</a>
+        <a class="btn tenue" href="https://github.com/DEADPOOY/reciclame_esta" target="_blank" rel="noopener">Ver repositorio</a>
       </div>
     </div>
   </div>
