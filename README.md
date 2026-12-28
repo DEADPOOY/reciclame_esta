@@ -135,13 +135,8 @@ El frontend no usa frameworks: cada HTML declara su pantalla con `data-pagina` e
 
 En el servidor, `servidor/server.js` expone los endpoints REST y `servidor/base_datos.js` concentra las consultas a la base de datos.
 
-## Equipo
+## Desarrollo
 
-Proyecto escolar desarrollado por:
-
-- **Martínez Sánchez Geraldine Melody**
-- **Monzón Vega Ian Adolfo**
-- **Solís Palacios Ian Yahel**
-- **Vértiz Ángeles José Elías Caleb**
+- **José Elías Caleb Vértiz Ángeles** — desarrollo e integración.
 
 Hecho en la Ciudad de México.

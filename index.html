@@ -213,12 +213,9 @@ strong{font-weight:700}
 .paso p{margin:.1rem 0 0;font-size:.86rem;color:var(--suave);line-height:1.55}
 
 /* equipo */
-.equipo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.equipo{display:grid;grid-template-columns:minmax(0,340px);gap:1rem}
 .persona{padding:1.35rem 1.2rem;border-radius:var(--radio-lg);border:1px solid var(--borde);background:var(--superficie);box-shadow:var(--sombra);text-align:left}
 .avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-family:var(--fuente-titulo);font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:.9rem;letter-spacing:-.02em;box-shadow:0 12px 22px -12px rgba(13,46,31,.5)}
-.a1{background:linear-gradient(140deg,#0f6b45,#22a566)}
-.a2{background:linear-gradient(140deg,#0e5a58,#1e9a8f)}
-.a3{background:linear-gradient(140deg,#17603a,#6bbf2f)}
 .a4{background:linear-gradient(140deg,#1d4e3a,#2fae70)}
 .persona h3{font-size:1rem;margin-bottom:.15rem;line-height:1.3}
 .persona p{margin:0;font-size:.82rem;color:var(--suave)}
@@ -255,7 +252,7 @@ strong{font-weight:700}
   .hero-grid,.que-grid,.empezar{grid-template-columns:1fr}
   .navegador{transform:none}
   .hero-hero-visual{max-width:720px}
-  .cifras,.equipo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
   .arq,.seguridad{grid-template-columns:repeat(2,minmax(0,1fr))}
   .arq-paso:not(:last-child)::after{display:none}
   .g-7,.g-5,.g-6,.g-8,.g-4{grid-column:span 6}
@@ -263,7 +260,7 @@ strong{font-weight:700}
   .func-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .cifras,.equipo,.arq,.seguridad{grid-template-columns:1fr 1fr}
+  .cifras,.arq,.seguridad{grid-template-columns:1fr 1fr}
   .g-7,.g-5,.g-6,.g-8,.g-4{grid-column:span 12}
   .func-lista{grid-template-columns:1fr}
   .pie-in{grid-template-columns:1fr;gap:1.4rem}
@@ -271,8 +268,14 @@ strong{font-weight:700}
   .top .btn.chico span.txt{display:none}
 }
 @media (max-width:460px){
-  .cifras,.arq,.seguridad,.equipo{grid-template-columns:1fr}
+  .cifras,.arq,.seguridad{grid-template-columns:1fr}
   .wrap{width:calc(100% - 1.8rem)}
+}
+@media (max-width:680px){
+  .hero-grid,.hero-grid>*,.que-grid,.que-grid>*,.empezar,.empezar>*,.wrap{min-width:0}
+  .hero-grid,.que-grid,.empezar{grid-template-columns:minmax(0,1fr)}
+  .hero-hero-visual,.navegador{width:100%;max-width:100%}
+  .chip-flotante{right:0;max-width:calc(100% - 1rem)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -581,14 +584,11 @@ npm run grpc     <span class="c"># puerto 50051</span></pre>
   <div class="wrap">
     <div class="cab">
       <p class="eyebrow">Equipo</p>
-      <h2>Proyecto escolar hecho por</h2>
+      <h2>Proyecto escolar desarrollado por</h2>
       <p>ReciclaTech fue desarrollado como proyecto escolar sobre el reciclaje de residuos electrónicos en la Ciudad de México.</p>
     </div>
     <div class="equipo">
-      <article class="persona"><div class="avatar a1" aria-hidden="true">GM</div><h3>Geraldine Melody Martínez Sánchez</h3><p>Integrante del equipo</p></article>
-      <article class="persona"><div class="avatar a2" aria-hidden="true">IA</div><h3>Ian Adolfo Monzón Vega</h3><p>Integrante del equipo</p></article>
-      <article class="persona"><div class="avatar a3" aria-hidden="true">IY</div><h3>Ian Yahel Solís Palacios</h3><p>Integrante del equipo</p></article>
-      <article class="persona"><div class="avatar a4" aria-hidden="true">JC</div><h3>José Elías Caleb Vértiz Ángeles</h3><p>Integrante del equipo</p></article>
+      <article class="persona"><div class="avatar a4" aria-hidden="true">JC</div><h3>José Elías Caleb Vértiz Ángeles</h3><p>Desarrollo e integración</p></article>
     </div>
 
     <section class="final" aria-labelledby="final-titulo">
